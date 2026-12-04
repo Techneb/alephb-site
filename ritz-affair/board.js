@@ -1,10 +1,10 @@
 // site/board.js -- the objective box and the case board as HTML (pure, side-effect free): the Hint and its Where to
 // look, chapter I's two steps, the case board's cards, the masthead's chapter line. app.js writes them into the page.
-import { esc } from "./ui.js?v=e8b46d5";
-import { stepOn } from "./state.js?v=e8b46d5";
-import { cardPicture } from "./suspects.js?v=e8b46d5";
-import { highlightSql } from "./terminal.js?v=e8b46d5";
-import { t } from "./i18n.js?v=e8b46d5";
+import { esc } from "./ui.js?v=52fec30";
+import { stepOn } from "./state.js?v=52fec30";
+import { cardPicture } from "./suspects.js?v=52fec30";
+import { highlightSql } from "./terminal.js?v=52fec30";
+import { t } from "./i18n.js?v=52fec30";
 
 export const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
