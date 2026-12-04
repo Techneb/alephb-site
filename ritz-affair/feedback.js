@@ -1,7 +1,7 @@
 // site/feedback.js -- the Send feedback form behind #btn-feedback (ui.js feedbackButtonHtml), on the game, the
 // handbook and the desk. A native <dialog> built here, posted to its own Apps Script (feedback_script.gs, not the
 // compete backend), which appends a row to the owner's Sheet. Side-effect free at import; wireFeedback() wires a page.
-import { t } from "./i18n.js?v=52fec30";
+import { t } from "./i18n.js?v=a6f3ec8";
 
 // The feedback script's /exec URL (public by design: it only appends feedback rows). Empty: Send points to the email.
 export const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbzR-3ijpW9RIFeR1zZg_zFdQ99nalwuxi0Lp8gTZZi7skItyNMSxoBqCJWcD1Rwj7NC/exec";
