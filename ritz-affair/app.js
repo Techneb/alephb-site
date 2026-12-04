@@ -2,19 +2,19 @@
 // client, boot). Its parts live in their own modules: state.js (the saved state), terminal.js and strict.js (the SQL
 // terminal), badges.js, suspects.js, endings.js, onboarding.js, ui.js, stats.js and shared.js. boot() only runs on
 // the game page.
-import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=fd050fb";
-import { wireFeedback } from "./feedback.js?v=fd050fb";
-import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=fd050fb";
-import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=fd050fb";
-import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict } from "./state.js?v=fd050fb";
-import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, EMPTY_RUN } from "./terminal.js?v=fd050fb";
-import { BADGES, eggText, seenFilms, detectBadges, rank } from "./badges.js?v=fd050fb";
-import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=fd050fb";
-import { showExtra, showExtra2, part2Ending, certificateHtml } from "./endings.js?v=fd050fb";
-import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=fd050fb";
-import { openHowto, howtoHtml } from "./howto.js?v=fd050fb";
-import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=fd050fb";
-import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone } from "./ui.js?v=fd050fb";
+import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=0e2e7b6";
+import { wireFeedback } from "./feedback.js?v=0e2e7b6";
+import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=0e2e7b6";
+import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=0e2e7b6";
+import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict } from "./state.js?v=0e2e7b6";
+import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, EMPTY_RUN } from "./terminal.js?v=0e2e7b6";
+import { BADGES, eggText, seenFilms, detectBadges, rank } from "./badges.js?v=0e2e7b6";
+import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=0e2e7b6";
+import { showExtra, showExtra2, part2Ending, certificateHtml } from "./endings.js?v=0e2e7b6";
+import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=0e2e7b6";
+import { openHowto, howtoHtml } from "./howto.js?v=0e2e7b6";
+import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=0e2e7b6";
+import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone } from "./ui.js?v=0e2e7b6";
 
 const NAMES_ASK = "Names for the certificate (both of you):";   // #names' label, and prompt()'s where <dialog> cannot open
 export function resetMessage(mode) {   // the New investigation question (#reset, or confirm() as the fallback)
