@@ -1,19 +1,19 @@
 // site/suspects.js -- the suspects (learn only): who is met when, their cards and portraits, the case board's
 // pictures. Pure, side-effect free; app.js draws the gallery, the pop-up and the board's strip with these.
-import { normalise } from "./shared.js?v=26e2bd2";
-import { currentChapter } from "./state.js?v=26e2bd2";
-import { ROW_CAP } from "./terminal.js?v=26e2bd2";
-import { esc } from "./ui.js?v=26e2bd2";
+import { normalise } from "./shared.js?v=ba286d1";
+import { currentChapter } from "./state.js?v=ba286d1";
+import { ROW_CAP } from "./terminal.js?v=ba286d1";
+import { esc, asset } from "./ui.js?v=ba286d1";
 
 // Portrait file per face (site/portraits/*.jpg -- Style A/Lavery colour, generated; see docs/superpowers/specs
 // section 8's visual-identity entry): the six suspects of data.cast, the same every mode (Lupin himself never gets
 // one singled out, so no face reads guiltier than another before chapter VIII), and the Comtesse of Part II's ending.
 const PORTRAITS = { "Lord Ashcombe": "ashcombe", "Paul Sernine": "sernine", "Horace Velmont": "velmont",
   "Raul Ortega": "ortega", "Ines de Almagro": "almagro", "Rupert Blakeney": "blakeney", "Comtesse de Cagliostro": "comtesse" };
-export const portraitSrc = name => PORTRAITS[name] ? "portraits/" + PORTRAITS[name] + ".jpg" : "";
+export const portraitSrc = name => PORTRAITS[name] ? asset("portraits/") + PORTRAITS[name] + ".jpg" : "";
 // One painted object per chapter beside its title: site/icons/chNN.png (96 px, transparent; prompts and
 // how they were cut out in docs/mockups/chapter-icon-prompts.md).
-export const iconSrc = n => "icons/ch" + String(n).padStart(2, "0") + ".png";
+export const iconSrc = n => asset("icons/ch") + String(n).padStart(2, "0") + ".png";
 // A case-board card's picture: the portrait when the accepted answer names one of these faces, else the chapter's icon.
 export function cardPicture(n, answer) {
   const a = normalise(answer || "");

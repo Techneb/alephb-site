@@ -7,10 +7,10 @@
 // opens GA. This module is the GA model (the Count metrics, the request builders, PANELS) and the views; the charts
 // themselves are figures.js (Plotly figures, drawn by drawPlots below). Pure parts are exported for test_desk.mjs; the page wiring runs only in a browser.
 // The board URL comes from ?board=, localStorage ritz.admin.board or, after the gate, BOARD_SEALED, as on admin.html; the passphrase stays in sessionStorage for the tab (shared.js deskPassphrase).
-import { wireFeedback } from "./feedback.js?v=26e2bd2";
-import { DIMENSIONS, deskBoard, deskBoardOpened, deskLinks, deskPassphrase, downloadText, escapeHtml as esc, gaText, reportUrl } from "./shared.js?v=26e2bd2";
+import { wireFeedback } from "./feedback.js?v=ba286d1";
+import { DIMENSIONS, deskBoard, deskBoardOpened, deskLinks, deskPassphrase, downloadText, escapeHtml as esc, gaText, reportUrl } from "./shared.js?v=ba286d1";
 import { ROMAN, STAGES, barTable, chapterBarsFig, chapterLineFig, compact, donutHtml, fold, funnelFig, groupFig, hbarFig, legend, legendKeys, legendOf,
-  lineFig, mapHtml, multiLineFig, pct, pctOf, plotHtml, r1, raw, retention, roman, shown, solveRateFig, tableCsv, tableHtml, themed } from "./figures.js?v=26e2bd2";
+  lineFig, mapHtml, multiLineFig, pct, pctOf, plotHtml, r1, raw, retention, roman, shown, solveRateFig, tableCsv, tableHtml, themed } from "./figures.js?v=ba286d1";
 const hbar = (...a) => plotHtml(hbarFig(...a));
 
 export const DAYS = [7, 30, 90];
@@ -54,10 +54,15 @@ export const pageKey = p => {
   const k = String(p ?? "").split(/[?#]/)[0].replace(/^\/ritz-affair(?=\/|$)/, "").replace(/\.html$/, "").replace(/(^|\/)index$/, "$1");
   return k === "" ? "/" : k === "/learn" || k === "/learn/" ? "/learn/index" : k;
 };
+// A French or Spanish page (/ritz-affair/fr/..., /learn/es/..., the old root /fr/...) is its English page's name
+// with " (FR)" / " (ES)": the language folder is folded out of the path, then the suffix added.
+const LANG_PATH = /^((?:\/ritz-affair)?(?:\/learn)?)\/(fr|es)(\/.*)?$/;
 export const pageLabel = p => {
   if (p == null || p === "") return gaText(p);
-  const k = pageKey(p), m = k.match(/^\/learn\/([a-z0-9-]+)$/);
-  return (m && LEARN_PAGES[m[1]]) || SITE_PAGES[k] || gaText(p);
+  const l = String(p).split(/[?#]/)[0].match(LANG_PATH);
+  const k = pageKey(l ? l[1] + (l[3] || "/") : p), m = k.match(/^\/learn\/([a-z0-9-]+)$/);
+  const name = (m && LEARN_PAGES[m[1]]) || SITE_PAGES[k];
+  return name ? name + (l ? " (" + l[2].toUpperCase() + ")" : "") : gaText(p);
 };
 // A reply with pagePath among its dimensions, with each path replaced by its page's name. Rows whose paths share a name
 // (and whose other dimensions match) are never added here: GA is asked again once per such page, the request filtered
@@ -320,7 +325,8 @@ const donutsRow = (P, m, pages = pagesSection) => '<div class="donuts three"><di
 // The game and the desk moved from the old subdomain's root to alephb.uk/ritz-affair/ (2026-10-31): both paths count, so the
 // history from before the move stays in every chart. The handbook is /learn/ on both hosts.
 const bothHosts = (paths) => paths.flatMap(p => [p, "/ritz-affair" + p]);
-export const GAME_PATHS = bothHosts(["/", "/index.html"]);
+// The game's landing in each language (/fr/ and /es/ beside the English one, plan 2026-12-04-french-spanish).
+export const GAME_PATHS = bothHosts(["", "/fr", "/es"].flatMap(l => [l + "/", l + "/index.html"]));
 export const DESK_PATHS = bothHosts(["/admin.html", "/monitor.html", "/monitor-game.html", "/monitor-handbook.html", "/explore.html", "/inbox.html", "/leaderboard.html"]);
 export const LEARN = { beginsWith: ["/learn/"] };
 export const SECTIONS = [["Game", GAME_PATHS], ["Handbook", LEARN], ["Desk", DESK_PATHS],

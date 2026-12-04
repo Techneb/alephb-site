@@ -1,9 +1,12 @@
 // Usage statistics on every handbook page: the game's consent banner and GA4 (../stats.js, the same ritz.consent
 // answer site-wide) and the reading events, each once per page load. The exercises page adds its own (exercises.js).
 // The ad path (Google's message) applies only where the ad box is, exercises.html; elsewhere the banner asks.
-import { initConsent, useFeature } from "../ritz-affair/stats.js?v=26e2bd2";
-import { wireFeedback } from "../ritz-affair/feedback.js?v=26e2bd2";
-import { startSync, wireAccount } from "../ritz-affair/account.js?v=26e2bd2";
+import { initConsent, useFeature } from "../ritz-affair/stats.js?v=ba286d1";
+import { wireFeedback } from "../ritz-affair/feedback.js?v=ba286d1";
+import { startSync, wireAccount } from "../ritz-affair/account.js?v=ba286d1";
+import { t, useLang } from "../ritz-affair/i18n.js?v=ba286d1";
+
+if (typeof document !== "undefined") await useLang(document.documentElement.lang);   // English needs no table
 
 if (typeof document !== "undefined") {
   initConsent(!!document.getElementById("press-box"));
@@ -33,12 +36,12 @@ if (typeof document !== "undefined") {
 if (typeof document !== "undefined") {
   document.querySelectorAll("div.task").forEach((task, n) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "task-try"; b.textContent = "Try it here";
+    b.type = "button"; b.className = "task-try"; b.textContent = t("Try it here");
     task.querySelector(".task-q").after(b);
     b.onclick = () => {
       useFeature("try_here");
       b.disabled = true;
-      import("./tasks.js?v=26e2bd2").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = "Could not load: try again"; });
+      import("./tasks.js?v=ba286d1").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
     };
   });
 }

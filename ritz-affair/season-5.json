@@ -27,7 +27,7 @@
   ],
   [
    "12 rue de la Paix",
-   "12 la paix"
+   "12 paix"
   ],
   [
    "Suite 305",
@@ -80,6 +80,26 @@
   [
    "STOP",
    "stop"
+  ],
+  [
+   "Se\u00f1ora Ib\u00e1\u00f1ez",
+   "ibanez"
+  ],
+  [
+   "Ch\u00e2teau d'If",
+   "chateau d if"
+  ],
+  [
+   "\u0152uvre n\u00b0 5",
+   "oeuvre n5"
+  ],
+  [
+   "le rapport 12",
+   "12"
+  ],
+  [
+   "la habitaci\u00f3n 305",
+   "305"
   ]
  ],
  "cast": [
