@@ -23,7 +23,7 @@ The AlephB home page at <https://alephb.uk>: one static page listing the project
 
 ## Status sources
 
-- Repos: this one only (`origin` = github.com/Techneb/alephb-site, public, trunk `main`, direct push). A push is a live deploy of the public home page: the owner approves each one.
+- Repos: this one only (`origin` = github.com/Techneb/alephb-site, public, trunk `main`, direct push). A push is a live deploy of the public home page; Claude may push without asking (owner, 2026-12-04, global CLAUDE.md).
 - CI: GitHub's own `pages-build-deployment` on every push (`gh run list --limit 3`); then check `curl -s https://alephb.uk/` serves the change.
 - Sessions: the supermain at `~/Projets`; no main of its own.
 - Docs to keep current: this file, `LOGO.md`, and the supermain's memory (`~/.claude/projects/-Users-techneb-Projets/memory/`).
