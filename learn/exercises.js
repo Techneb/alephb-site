@@ -2,14 +2,14 @@
 // browser with sql.js, the game's terminal (terminal.js: the same run pipeline and editor as the game), and a check
 // of the last result against the chosen question's solution, run on the same database. It never loads the game.
 // The page itself stays complete without this script: every question, row count and solution is in the HTML.
-import { wireEditor, runSql, runHtml, runInfo, pushHistory, emptyRun } from "../ritz-affair/terminal.js?v=340cb0c";
-import { toSqlite } from "../ritz-affair/strict.js?v=340cb0c";
-import { openBakery, sameResult, checkOptions } from "./bakery.js?v=340cb0c";
-import { btnLike, erdButtonHtml, setIconButton, showCallouts, NARROW } from "../ritz-affair/ui.js?v=340cb0c";
-import { initAds, track, trackOnce, useFeature, queryFail } from "../ritz-affair/stats.js?v=340cb0c";
-import { escapeHtml } from "../ritz-affair/shared.js?v=340cb0c";
-import { startSync, schedulePush } from "../ritz-affair/account.js?v=340cb0c";
-import { t, useLang } from "../ritz-affair/i18n.js?v=340cb0c";
+import { wireEditor, runSql, runHtml, runInfo, pushHistory, emptyRun } from "../ritz-affair/terminal.js?v=59f1ecc";
+import { toSqlite } from "../ritz-affair/strict.js?v=59f1ecc";
+import { openBakery, sameResult, checkOptions } from "./bakery.js?v=59f1ecc";
+import { btnLike, erdButtonHtml, setIconButton, showCallouts, NARROW } from "../ritz-affair/ui.js?v=59f1ecc";
+import { initAds, track, trackOnce, useFeature, queryFail } from "../ritz-affair/stats.js?v=59f1ecc";
+import { escapeHtml } from "../ritz-affair/shared.js?v=59f1ecc";
+import { startSync, schedulePush } from "../ritz-affair/account.js?v=59f1ecc";
+import { t, useLang } from "../ritz-affair/i18n.js?v=59f1ecc";
 
 const STORE = "ritz.exercises";                  // the questions solved
 const HISTORY_STORE = "ritz.exercises.history";   // the queries run (the game keeps its own in ritz.learn)

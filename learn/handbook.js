@@ -1,10 +1,10 @@
 // Usage statistics on every handbook page: the game's consent banner and GA4 (../stats.js, the same ritz.consent
 // answer site-wide) and the reading events, each once per page load. The exercises page adds its own (exercises.js).
 // The ad path (Google's message) applies only where the ad box is, exercises.html; elsewhere the banner asks.
-import { initConsent, useFeature } from "../ritz-affair/stats.js?v=340cb0c";
-import { wireFeedback } from "../ritz-affair/feedback.js?v=340cb0c";
-import { startSync, wireAccount } from "../ritz-affair/account.js?v=340cb0c";
-import { t, useLang } from "../ritz-affair/i18n.js?v=340cb0c";
+import { initConsent, useFeature } from "../ritz-affair/stats.js?v=59f1ecc";
+import { wireFeedback } from "../ritz-affair/feedback.js?v=59f1ecc";
+import { startSync, wireAccount } from "../ritz-affair/account.js?v=59f1ecc";
+import { t, useLang } from "../ritz-affair/i18n.js?v=59f1ecc";
 
 if (typeof document !== "undefined") await useLang(document.documentElement.lang);   // English needs no table
 
@@ -41,7 +41,7 @@ if (typeof document !== "undefined") {
     b.onclick = () => {
       useFeature("try_here");
       b.disabled = true;
-      import("./tasks.js?v=340cb0c").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
+      import("./tasks.js?v=59f1ecc").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
     };
   });
 }

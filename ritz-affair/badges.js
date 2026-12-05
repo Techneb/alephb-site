@@ -1,6 +1,6 @@
 // site/badges.js -- the badges (BADGES: name, text, predicate on an event context that app.js ctx() builds), the
 // easter eggs read from narrow results, and the ranks. Pure, side-effect free; docs/badges.md lists every badge.
-import { ROW_CAP, tablesIn } from "./terminal.js?v=340cb0c";
+import { ROW_CAP, tablesIn } from "./terminal.js?v=59f1ecc";
 
 // name and text are English: the name is what saves keep; app.js and endings.js translate both at display (t()).
 export const BADGES = [
