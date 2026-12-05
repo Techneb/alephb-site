@@ -1,6 +1,6 @@
 // site/badges.js -- the badges (BADGES: name, text, predicate on an event context that app.js ctx() builds), the
 // easter eggs read from narrow results, and the ranks. Pure, side-effect free; docs/badges.md lists every badge.
-import { ROW_CAP, tablesIn } from "./terminal.js?v=59f1ecc";
+import { ROW_CAP, tablesIn } from "./terminal.js?v=10de99a";
 
 // name and text are English: the name is what saves keep; app.js and endings.js translate both at display (t()).
 export const BADGES = [
@@ -32,7 +32,7 @@ export const BADGES = [
   ["Commentator", "A comment in a query. Notes in the margin.", c => c.event === "query" && /--|\/\*/.test(c.sql)],
   ["Top of the Class", "ORDER BY ... DESC LIMIT 1. Only the best, or the worst.", c => c.event === "query" && /\border\s+by\b[\s\S]*\bdesc\b[\s\S]*\blimit\s+1\b/i.test(c.sql)],
   ["Ghost Hunter", "A query that found nothing. Lupin was here; the data says otherwise.", c => c.event === "query" && !c.error && c.rows === 0],
-  ["Madeleine", "Found Monsieur Proust's report. Seven volumes to follow.", c => c.event === "query" && c.text.includes("a madeleine missing")],
+  ["Madeleine", "Found Monsieur Proust's report. Seven volumes to follow.", c => c.event === "query" && /a madeleine missing|une madeleine manque|falta una magdalena/.test(c.text)],
   ["Rosebud", "Found the man in the cape. The sledge was never recovered either.", c => c.event === "query" && c.text.includes("rosebud")],
   ["Film Buff", "Five films quoted in the archives. Cinema was invented in Paris, after all.", c => c.event === "query" && c.state.film.length >= 5],
   ["Time Traveller", "Searched for a date after 1912. The banknote from 2000 was a hint.", c => c.event === "query" && /\b(19(1[3-9]|[2-9]\d)|20\d\d)\d{4}\b/.test(c.sql)],

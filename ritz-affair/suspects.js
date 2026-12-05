@@ -1,10 +1,10 @@
 // site/suspects.js -- the suspects (learn only): who is met when, their cards and portraits, the case board's
 // pictures. Pure, side-effect free; app.js draws the gallery, the pop-up and the board's strip with these.
-import { normalise } from "./shared.js?v=59f1ecc";
-import { t } from "./i18n.js?v=59f1ecc";
-import { currentChapter } from "./state.js?v=59f1ecc";
-import { ROW_CAP } from "./terminal.js?v=59f1ecc";
-import { esc, asset } from "./ui.js?v=59f1ecc";
+import { normalise } from "./shared.js?v=10de99a";
+import { t } from "./i18n.js?v=10de99a";
+import { currentChapter } from "./state.js?v=10de99a";
+import { ROW_CAP } from "./terminal.js?v=10de99a";
+import { esc, asset } from "./ui.js?v=10de99a";
 
 // Portrait file per face (site/portraits/*.jpg -- Style A/Lavery colour, generated; see docs/superpowers/specs
 // section 8's visual-identity entry): the six suspects of data.cast, the same every mode (Lupin himself never gets
@@ -33,8 +33,9 @@ export function metSuspects(cast, state, chapters) {
 }
 export function foundSuspects(cast, res, have) {
   if (!res) return [];
-  const text = res.values.slice(0, ROW_CAP).map(r => r.join(" ")).join(" ").toLowerCase();   // only rows on screen
-  return cast.map(s => s.name).filter(n => !have.includes(n) && text.includes(n.toLowerCase()));
+  const fold = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();   // FR/ES data: Raúl, Inés
+  const text = fold(res.values.slice(0, ROW_CAP).map(r => r.join(" ")).join(" "));   // only rows on screen
+  return cast.map(s => s.name).filter(n => !have.includes(n) && text.includes(fold(n)));
 }
 // The board's suspects strip (learn only, as the gallery): the faces the gallery has introduced, each crossed out
 // once the chapter that clears them (plot.CAST `cleared`) is solved; a click opens the gallery.

@@ -1,6 +1,6 @@
 // site/strict.js -- the strict terminal's checker (strictCheck) and the rewrites SQLite needs (toSqlite). No DOM and
 // one import (i18n.js, for the why lines), side-effect free: terminal.js runs it on every query; generate_db.sqlite_sql mirrors toSqlite.
-import { t as tr } from "./i18n.js?v=59f1ecc";   // tr: the checker's own locals are often called t
+import { t as tr } from "./i18n.js?v=10de99a";   // tr: the checker's own locals are often called t
 // --- Strict terminal: PostgreSQL is the yardstick (learn/grammar.html, the hub of the rules) --------------------------------------
 // strictCheck parses a query with the schema in hand and refuses what PostgreSQL would reject but SQLite runs
 // anyway: ungrouped columns, aliases in WHERE, "text" in double quotes, ==, mixed types, a WHERE that is not a
