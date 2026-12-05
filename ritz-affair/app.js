@@ -2,20 +2,20 @@
 // client, boot). Its parts live in their own modules: state.js (the saved state), terminal.js and strict.js (the SQL
 // terminal), badges.js, suspects.js, endings.js, onboarding.js, ui.js, stats.js and shared.js. boot() only runs on
 // the game page.
-import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=1052cd2";
-import { wireFeedback } from "./feedback.js?v=1052cd2";
-import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=1052cd2";
-import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=1052cd2";
-import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict, seasonRedirect, howtoIn } from "./state.js?v=1052cd2";
-import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, emptyRun } from "./terminal.js?v=1052cd2";
-import { BADGES, eggText, seenFilms, detectBadges, rank } from "./badges.js?v=1052cd2";
-import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=1052cd2";
-import { showExtra, showExtra2, part2Ending, certificateHtml } from "./endings.js?v=1052cd2";
-import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=1052cd2";
-import { openHowto, howtoHtml } from "./howto.js?v=1052cd2";
-import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=1052cd2";
-import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone, asset } from "./ui.js?v=1052cd2";
-import { t, lang, useLang } from "./i18n.js?v=1052cd2";
+import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=340cb0c";
+import { wireFeedback } from "./feedback.js?v=340cb0c";
+import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=340cb0c";
+import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=340cb0c";
+import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict, seasonRedirect, howtoIn } from "./state.js?v=340cb0c";
+import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, emptyRun } from "./terminal.js?v=340cb0c";
+import { BADGES, eggText, seenFilms, detectBadges, rank } from "./badges.js?v=340cb0c";
+import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=340cb0c";
+import { showExtra, showExtra2, part2Ending, certificateHtml } from "./endings.js?v=340cb0c";
+import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=340cb0c";
+import { openHowto, howtoHtml } from "./howto.js?v=340cb0c";
+import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=340cb0c";
+import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone, asset } from "./ui.js?v=340cb0c";
+import { t, lang, useLang } from "./i18n.js?v=340cb0c";
 
 // Interface text goes through t() (i18n.js), except what only compete shows: compete is English only, and a French or
 // Spanish page sends a season link to the English game (seasonRedirect).
@@ -916,7 +916,7 @@ async function boot() {
       if (debugOk) state = debugState(debugChapter);
       else state = loadFrom(key);
     }
-    await loadDb("mystery");
+    await loadDb(data.db || "mystery");   // a language without its own database text plays the English one ("../mystery")
   }
   $("status").textContent = badBoard ? "The archives are open. The leaderboard link in this address is broken, so nothing is recorded."
     : resuming && metaUnreachable ? UNREACHABLE : t("The archives are open.");

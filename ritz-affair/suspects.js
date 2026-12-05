@@ -1,9 +1,10 @@
 // site/suspects.js -- the suspects (learn only): who is met when, their cards and portraits, the case board's
 // pictures. Pure, side-effect free; app.js draws the gallery, the pop-up and the board's strip with these.
-import { normalise } from "./shared.js?v=1052cd2";
-import { currentChapter } from "./state.js?v=1052cd2";
-import { ROW_CAP } from "./terminal.js?v=1052cd2";
-import { esc, asset } from "./ui.js?v=1052cd2";
+import { normalise } from "./shared.js?v=340cb0c";
+import { t } from "./i18n.js?v=340cb0c";
+import { currentChapter } from "./state.js?v=340cb0c";
+import { ROW_CAP } from "./terminal.js?v=340cb0c";
+import { esc, asset } from "./ui.js?v=340cb0c";
 
 // Portrait file per face (site/portraits/*.jpg -- Style A/Lavery colour, generated; see docs/superpowers/specs
 // section 8's visual-identity entry): the six suspects of data.cast, the same every mode (Lupin himself never gets
@@ -45,6 +46,6 @@ export function boardSuspects(cast, state, chapters) {
 export function suspectCard(s, notes = []) {
   const src = portraitSrc(s.name);
   const img = src ? '<img src="' + src + '" alt="">' : "";
-  return '<div class="suspect">' + img + '<b>' + esc(s.name) + '</b><span class="muted">' + esc(s.nationality) + '</span><p>' + esc(s.bio) + '</p>' +
+  return '<div class="suspect">' + img + '<b>' + esc(s.name) + '</b><span class="muted">' + esc(t(s.nationality)) + '</span><p>' + esc(s.bio) + '</p>' +
     notes.map(n => '<p class="note">' + esc(n) + '</p>').join("") + '</div>';
 }
