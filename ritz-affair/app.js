@@ -2,20 +2,20 @@
 // client, boot). Its parts live in their own modules: state.js (the saved state), terminal.js and strict.js (the SQL
 // terminal), badges.js, suspects.js, endings.js, onboarding.js, ui.js, stats.js and shared.js. boot() only runs on
 // the game page.
-import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=88a6637";
-import { wireFeedback } from "./feedback.js?v=88a6637";
-import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=88a6637";
-import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=88a6637";
-import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict, seasonRedirect, howtoIn, LANG_KEY, langRedirect } from "./state.js?v=88a6637";
-import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, emptyRun } from "./terminal.js?v=88a6637";
-import { BADGES, eggText, seenFilms, detectBadges, rank, replayPart } from "./badges.js?v=88a6637";
-import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=88a6637";
-import { showExtra, showExtra2, part2Ending, certificateHtml, replayFilm } from "./endings.js?v=88a6637";
-import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=88a6637";
-import { openHowto, howtoHtml } from "./howto.js?v=88a6637";
-import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=88a6637";
-import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone, asset, wireOverlays, wireLangSwitch } from "./ui.js?v=88a6637";
-import { t, lang, useLang, typeset } from "./i18n.js?v=88a6637";
+import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=3053cc9";
+import { wireFeedback } from "./feedback.js?v=3053cc9";
+import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=3053cc9";
+import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=3053cc9";
+import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict, seasonRedirect, howtoIn, LANG_KEY, langRedirect } from "./state.js?v=3053cc9";
+import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, emptyRun } from "./terminal.js?v=3053cc9";
+import { BADGES, eggText, seenFilms, detectBadges, rank, replayPart } from "./badges.js?v=3053cc9";
+import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=3053cc9";
+import { showExtra, showExtra2, part2Ending, certificateHtml, replayFilm } from "./endings.js?v=3053cc9";
+import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=3053cc9";
+import { openHowto, howtoHtml } from "./howto.js?v=3053cc9";
+import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=3053cc9";
+import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone, asset, wireOverlays, wireLangSwitch } from "./ui.js?v=3053cc9";
+import { t, lang, useLang, typeset } from "./i18n.js?v=3053cc9";
 
 // Interface text goes through t() (i18n.js), except what only compete shows: compete is English only, and a French or
 // Spanish page sends a season link to the English game (seasonRedirect).

@@ -3,10 +3,10 @@
 // browser. The Apps Script /exec URL comes from ?board= or localStorage ritz.admin.board, else from BOARD_SEALED (shared.js, sealed under the passphrase), never in plain text in this repo; the
 // passphrase stays in sessionStorage for the tab (shared.js deskPassphrase) and goes to the backend as `key` (apps_script.gs
 // compares it with ADMIN_KEY).
-import { wireFeedback } from "./feedback.js?v=88a6637";
-import { BOARD_KEY, csvText as csv, downloadText, BOARD_SEALED, deskBoard, deskBoardOpened, deskLinks, deskUnlock, openBoard, sealBoard, askDialog, officialTime, chapterSummary, fmtTime, escapeHtml as esc, resultsLink } from "./shared.js?v=88a6637";
-import { qrSvg } from "./qr.js?v=88a6637";
-import { ICON_ATTRS } from "./ui.js?v=88a6637";
+import { wireFeedback } from "./feedback.js?v=3053cc9";
+import { BOARD_KEY, csvText as csv, downloadText, BOARD_SEALED, deskBoard, deskBoardOpened, deskLinks, deskUnlock, openBoard, sealBoard, askDialog, officialTime, chapterSummary, fmtTime, escapeHtml as esc, resultsLink } from "./shared.js?v=3053cc9";
+import { qrSvg } from "./qr.js?v=3053cc9";
+import { ICON_ATTRS } from "./ui.js?v=3053cc9";
 
 export const POLL_MS = 10000;
 export const CSV_COLUMNS = ["timestamp", "event", "team", "season", "chapter", "wrong", "queries", "clientAt", "elapsedMs"];
