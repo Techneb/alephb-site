@@ -1,13 +1,13 @@
 // site/endings.js -- the ends of the two parts (learn mode): the extra editions with their films, the Part II ending,
 // the certificate, the share line. Each takes the state and data it shows plus hooks into the game
 // ({ save, chapter, reset }) instead of reading the game's globals. Side-effect free at import.
-import { BADGES, rank } from "./badges.js?v=98fc600";
-import { part1Done, partStats } from "./state.js?v=98fc600";
-import { portraitSrc } from "./suspects.js?v=98fc600";
-import { esc, richText, ICON_ATTRS, asset } from "./ui.js?v=98fc600";
-import { t, lang } from "./i18n.js?v=98fc600";
-import { useFeature } from "./stats.js?v=98fc600";
-import { GAME_URL } from "./shared.js?v=98fc600";
+import { BADGES, rank } from "./badges.js?v=88a6637";
+import { part1Done, partStats } from "./state.js?v=88a6637";
+import { portraitSrc } from "./suspects.js?v=88a6637";
+import { esc, richText, ICON_ATTRS, asset } from "./ui.js?v=88a6637";
+import { t, lang } from "./i18n.js?v=88a6637";
+import { useFeature } from "./stats.js?v=88a6637";
+import { GAME_URL } from "./shared.js?v=88a6637";
 
 const $ = id => document.getElementById(id);
 
@@ -25,6 +25,17 @@ function wireFilm(root, part, chapter) {
   btn.onclick = () => { btn.hidden = true; film.controls = true; film.currentTime = 0; film.play(); useFeature("film_play", { chapter: chapter(), part }, "film_play" + part); };
   film.addEventListener("ended", () => useFeature("film_end", { chapter: chapter(), part }, "film_end" + part));
   return film;
+}
+
+// A closing film again, from its badge in the Badges panel (replayPart): #replay, a native <dialog> (Escape; focus
+// back to the badge's button), the film paused on close.
+export function replayFilm(part, data, chapter, opener) {
+  const d = $("replay"), label = t(part === 1 ? "Watch the Part I film again" : "Watch the Part II film again");
+  d.setAttribute("aria-label", label);
+  d.innerHTML = filmHtml("part" + part, data.films_dir) + '<form method="dialog"><button value="">' + t("Close") + "</button></form>";
+  const film = wireFilm(d, part, chapter);
+  d.onclose = () => { film.pause(); opener?.focus(); };   // Safari does not focus a clicked button: hand focus back by hand
+  d.showModal();
 }
 
 // Chapter VIII solved (learn mode): a one-off extra edition, the capture, the badge and rank; Continue then opens

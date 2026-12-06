@@ -29,7 +29,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=98fc600">
+<link rel="stylesheet" href="../style.css?v=88a6637">
 <script>(function () { try { var m = localStorage.getItem("ritz.theme"); if (m === "day" || m === "night") document.documentElement.dataset.mood = m; } catch (e) {} if (/[?&]season=/.test(location.search)) document.documentElement.dataset.season = ""; })();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js" integrity="sha384-DJiKBv+LC78e5InEB+MvFIAH079ynMK/ERTtFUCpDzXhH1Bht7aVfpg3yOVsuYl9" crossorigin="anonymous"></script>
 </head>
@@ -80,7 +80,7 @@
         <tr><th>Capítulo</th><th>SQL que se practica</th></tr>
         <tr><td>I. La noche del 17</td><td><a href="../../learn/es/select-where.html"><code>SELECT</code></a> / <a href="../../learn/es/select-where.html"><code>WHERE</code></a></td></tr>
         <tr><td>II. La suite vecina</td><td><a href="../../learn/es/order-by-limit.html"><code>ORDER BY</code></a> / <a href="../../learn/es/order-by-limit.html"><code>LIMIT</code></a></td></tr>
-        <tr><td>III. Una matrícula en la oscuridad</td><td><a href="../../learn/es/like.html"><code>LIKE</code></a></td></tr>
+        <tr><td>III. Una placa en la oscuridad</td><td><a href="../../learn/es/like.html"><code>LIKE</code></a></td></tr>
         <tr><td>IV. La semana del taxi</td><td><a href="../../learn/es/group-by-having.html"><code>GROUP BY</code></a> / <a href="../../learn/es/group-by-having.html"><code>HAVING</code></a></td></tr>
         <tr><td>V. La casa de huéspedes</td><td><a href="../../learn/es/joins.html"><code>JOIN</code></a></td></tr>
         <tr><td>VI. Sigue los francos</td><td>tres <a href="../../learn/es/joins.html#several-joins-in-a-row"><code>JOIN</code></a>, <a href="../../learn/es/group-by-having.html"><code>SUM</code></a> y <a href="../../learn/es/group-by-having.html"><code>HAVING</code></a></td></tr>
@@ -124,7 +124,7 @@
     <details id="press-box" class="press-box" open>
       <summary class="label">ANUNCIOS</summary>
       <div class="press-slot">
-        <a class="press-notice" href="../../learn/es/" target="_blank" rel="noopener"><img class="day" src="../handbook-ad.jpg" width="880" height="659" loading="lazy" alt="El manual del escribano: todas las consultas que el inspector espera de ti. De SELECT a WITH RECURSIVE. Veintitrés ejercicios graduados, con sus respuestas. Gratis. Ábrelo ahora."><img class="night" src="../handbook-ad-night.jpg" width="880" height="659" loading="lazy" alt=""></a>
+        <a class="press-notice" href="../../learn/es/" target="_blank" rel="noopener"><img class="day" src="handbook-ad.jpg" width="880" height="659" loading="lazy" alt="El manual del escribano: todo lo que el inspector espera de ti. De SELECT a WITH RECURSIVE. Veintitrés ejercicios graduados, respuestas incluidas. Gratis. Ábrelo ya."><img class="night" src="handbook-ad-night.jpg" width="880" height="659" loading="lazy" alt=""></a>
       </div>
     </details>
   </aside>
@@ -185,9 +185,10 @@
 <dialog id="names" class="part2" aria-labelledby="names-title"><form method="dialog">
   <div class="label">DIPLOMA</div><h2 id="names-title">Para que conste</h2>
   <p><label for="names-input">Nombres para el diploma (los dos):</label><br><input id="names-input" type="text" maxlength="80" autocomplete="off" autofocus></p>
-  <button value="ok">Imprimir</button> <button value="" class="quiet">Cancelar</button>
+  <button value="ok">Imprimir</button> <button value="plain" class="quiet">Imprimir sin nombres</button> <button value="" class="quiet">Cancelar</button>
 </form></dialog>
 <div id="badges" class="suspects" hidden></div>
+<dialog id="replay" class="part2 replay"></dialog>
 <!-- The clerk's first morning (learn mode, first visit): app.js showPrologue builds lost_property in the browser -->
 <dialog id="prologue" class="part2 prologue" aria-labelledby="prologue-title">
   <div class="label">ANTES DE QUE LLEGUE EL INSPECTOR</div><h2 id="prologue-title">La primera mañana del escribano</h2>
@@ -215,6 +216,6 @@
   <span><button id="consent-yes">Sí</button> <button id="consent-no" class="quiet">No</button> <a href="privacy.html">Privacidad</a></span>
 </div>
 <section id="certificate"></section>
-<script type="module" src="../app.js?v=98fc600"></script>
+<script type="module" src="../app.js?v=88a6637"></script>
 </body>
 </html>
