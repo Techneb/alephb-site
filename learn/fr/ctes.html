@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -46,7 +46,7 @@
 </header>
 <!-- menu: colour_learn.mjs -->
 <nav class="learn-menu"><a href="./">Sommaire</a> &middot;
-  <details class="learn-chapters"><summary class="current">Leçons: 14. CTE</summary><ol>
+  <details class="learn-chapters"><summary class="current">Leçons : 14. CTE</summary><ol>
     <li><a href="database.html">1. Base de données</a></li>
     <li><a href="schema.html">2. Schéma</a></li>
     <li><a href="select-where.html">3. SELECT</a></li>
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossaire</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Langues"><a href="../ctes.html" hreflang="en" lang="en">English</a> &middot; <span class="current" lang="fr" aria-current="page">Fran&ccedil;ais</span> &middot; <a href="../es/ctes.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Langues"><a href="../ctes.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <span class="current" lang="fr" aria-current="page" title="Fran&ccedil;ais">FR</span> &middot; <a href="../es/ctes.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -178,7 +178,7 @@
 <tr><td>Vera Bianchi</td><td>229.2</td><td>2.2</td><td>227.0</td></tr>
 <tr><td>Felix Bianchi</td><td>154.9</td><td>3.9</td><td>151.0</td></tr>
 </table>
-<p>Chaque étape additionne une table par client : ce qu'il a payé, d'après les lignes de commande, et ce qu'on lui a rendu, d'après <code>refund</code>. Les chiffres restent justes parce que les deux ne sont joints qu'à la fin. Dans une requête unique, où <code>orders</code> serait joint à la fois à <code>order_item</code> et à <code>refund</code>, chaque remboursement se répéterait une fois par ligne de sa commande et chaque ligne une fois par remboursement de sa commande : les remboursements de Chloe Martin, 5.10, totaliseraient 10.20, et ses paiements 129.60 au lieu de 120.60. Avec une ligne par client dans chaque étape, la jointure finale n'a rien à multiplier. Elle part de <code>refunded</code>, si bien que seuls les sept clients remboursés apparaissent ; un <code>LEFT JOIN</code> partant de <code>paid</code>, avec <code>COALESCE(r.refunded, 0)</code>, donnerait tous les clients qui ont commandé.</p>
+<p>Chaque étape additionne une table par client : ce qu'il a payé, d'après les lignes de commande, et ce qu'on lui a rendu, d'après <code>refund</code>. Les nombres restent justes parce que les deux ne sont joints qu'à la fin. Dans une requête unique, où <code>orders</code> serait joint à la fois à <code>order_item</code> et à <code>refund</code>, chaque remboursement se répéterait une fois par ligne de sa commande et chaque ligne une fois par remboursement de sa commande : les remboursements de Chloe Martin, 5.10, totaliseraient 10.20, et ses paiements 129.60 au lieu de 120.60. Avec une ligne par client dans chaque étape, la jointure finale n'a rien à multiplier. Elle part de <code>refunded</code>, si bien que seuls les sept clients remboursés apparaissent ; un <code>LEFT JOIN</code> partant de <code>paid</code>, avec <code>COALESCE(r.refunded, 0)</code>, donnerait tous les clients qui ont commandé.</p>
 <p>Pour déboguer une telle requête, remplacez le <code>SELECT</code> final par <code>SELECT * FROM paid</code> et regardez le résultat intermédiaire. Faites ensuite de même avec l'étape suivante. Une erreur se voit en général à la première étape dont les lignes paraissent fausses.</p>
 <p>Les CTE vont naturellement de pair avec les <a href="window-functions.html">fonctions de fenêtrage</a> : calculez un rang ou une valeur précédente dans une CTE, puis filtrez dessus à l'extérieur, puisqu'une fonction de fenêtrage ne peut pas figurer dans <code>WHERE</code> (voir <a href="grammar.html#order-of-execution">Ordre d'exécution</a>).</p>
 
@@ -205,11 +205,11 @@
 <p>Faire suivre des colonnes supplémentaires tout au long de la récursion est une astuce utile. Un compteur comme <code>steps</code> dit à quelle distance du départ se trouve chaque ligne, et une colonne de texte allongée à chaque tour avec <code>||</code> peut enregistrer tout le chemin, qui est souvent la réponse que vous cherchez vraiment.</p>
 
 <h2 id="with-recursive-generating-rows">WITH RECURSIVE : produire des lignes</h2>
-<p>Une CTE récursive n'a même pas besoin d'une table. Elle peut compter, ou produire toutes les dates d'une période, ce qui est commode pour trouver les jours absents des données. L'ancre donne le premier jour, la partie récursive ajoute un au jour du mois et écrit la date sous forme de texte (<code>RIGHT('0' || n, 2)</code> met un 0 devant un chiffre seul, de sorte que 6 devient <code>06</code>), et une condition dans son <code>WHERE</code> arrête la récursion. Compter le jour du mois ne fonctionne qu'à l'intérieur d'un même mois ; la vraie arithmétique des dates diffère d'une base à l'autre (<code>CAST(day AS DATE) + 1</code> ou <code>generate_series</code> dans PostgreSQL, <code>date(day, '+1 day')</code> dans SQLite), et le terminal du jeu la refuse (voir <a href="dates-times.html#date-functions">Dates, substr et CAST</a>).</p>
+<p>Une CTE récursive n'a même pas besoin d'une table. Elle peut compter, ou produire toutes les dates d'une période, ce qui est commode pour trouver les jours absents des données. L'ancre donne le premier jour, la partie récursive ajoute un au jour du mois et écrit la date sous forme de texte (le <code>CASE</code> met un 0 devant un jour à un seul chiffre, de sorte que 6 devient <code>06</code>), et une condition dans son <code>WHERE</code> arrête la récursion. Compter le jour du mois ne fonctionne qu'à l'intérieur d'un même mois ; la vraie arithmétique des dates diffère d'une base à l'autre (<code>CAST(day AS DATE) + 1</code> ou <code>generate_series</code> dans PostgreSQL, <code>date(day, '+1 day')</code> dans SQLite), et le terminal du jeu la refuse (voir <a href="dates-times.html#date-functions">Dates, substr et CAST</a>).</p>
 <pre><code><span class="sql-kw">WITH</span> <span class="sql-kw">RECURSIVE</span> <span class="sql-fn">calendar</span>(<span class="sql-id">n</span>, <span class="sql-id">day</span>) <span class="sql-kw">AS</span> (
   <span class="sql-kw">SELECT</span> <span class="sql-num">2</span>, <span class="sql-str">'2026-03-02'</span>
   <span class="sql-kw">UNION</span> <span class="sql-kw">ALL</span>
-  <span class="sql-kw">SELECT</span> <span class="sql-id">n</span> + <span class="sql-num">1</span>, <span class="sql-str">'2026-03-'</span> || <span class="sql-kw">RIGHT</span>(<span class="sql-str">'0'</span> || (<span class="sql-id">n</span> + <span class="sql-num">1</span>), <span class="sql-num">2</span>) <span class="sql-kw">FROM</span> <span class="sql-id">calendar</span> <span class="sql-kw">WHERE</span> <span class="sql-id">n</span> &lt; <span class="sql-num">8</span>
+  <span class="sql-kw">SELECT</span> <span class="sql-id">n</span> + <span class="sql-num">1</span>, <span class="sql-str">'2026-03-'</span> || <span class="sql-kw">CASE</span> <span class="sql-kw">WHEN</span> <span class="sql-id">n</span> + <span class="sql-num">1</span> &lt; <span class="sql-num">10</span> <span class="sql-kw">THEN</span> <span class="sql-str">'0'</span> <span class="sql-kw">ELSE</span> <span class="sql-str">''</span> <span class="sql-kw">END</span> || (<span class="sql-id">n</span> + <span class="sql-num">1</span>) <span class="sql-kw">FROM</span> <span class="sql-id">calendar</span> <span class="sql-kw">WHERE</span> <span class="sql-id">n</span> &lt; <span class="sql-num">8</span>
 )
 <span class="sql-kw">SELECT</span> <span class="sql-id">cal</span>.<span class="sql-id">day</span>, <span class="sql-fn">COUNT</span>(<span class="sql-id">o</span>.<span class="sql-id">id</span>) <span class="sql-kw">AS</span> <span class="sql-id">orders</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">calendar</span> <span class="sql-kw">AS</span> <span class="sql-id">cal</span>
@@ -242,6 +242,6 @@
   <span>Aidez à améliorer le cours : acceptez-vous des statistiques d'utilisation anonymes ?</span>
   <span><button id="consent-yes">Oui</button> <button id="consent-no" class="quiet">Non</button> <a href="../../ritz-affair/fr/privacy.html">Confidentialité</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

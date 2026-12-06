@@ -30,9 +30,9 @@
 <link rel="icon" href="../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="learn.css?v=d1c8a1d">
-<script src="theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="learn.css?v=98fc600">
+<script src="theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossary</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Languages"><span class="current" lang="en" aria-current="page">English</span> &middot; <a href="fr/like.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <a href="es/like.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Languages"><span class="current" lang="en" aria-current="page" title="English">EN</span> &middot; <a href="fr/like.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <a href="es/like.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -105,7 +105,7 @@
 
 <h2 id="two-wildcards">Two wildcards</h2>
 <p><code>column LIKE 'pattern'</code> is true when the text in the column fits the pattern. A <b>pattern</b> is ordinary text with two special characters, called <b>wildcards</b> because each stands in for text you do not spell out. The <b>percent sign</b>, <code>%</code>, stands for any run of characters, including none at all. The <b>underscore</b>, <code>_</code>, stands for exactly one character. Everything else in the pattern must match as written.</p>
-<p>So <code>'Choc%'</code> means "starts with Choc", <code>'%loaf'</code> means "ends with loaf", and <code>'%croissant%'</code> means "contains croissant anywhere". The examples use the bakery database from the <a href="database.html">bakery database page</a>.</p>
+<p>So <code>'Choc%'</code> means "starts with Choc", <code>'%loaf'</code> means "ends with loaf", and <code>'%croissant%'</code> means "contains croissant anywhere". The examples use the bakery database, described on <a href="database.html">its own page</a>.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">name</span>, <span class="sql-id">price</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">product</span>
 <span class="sql-kw">WHERE</span> <span class="sql-id">name</span> <span class="sql-kw">ILIKE</span> <span class="sql-str">'%croissant%'</span>
@@ -115,10 +115,10 @@
 <tr><td>Croissant</td><td>1.4</td></tr>
 <tr><td>Almond croissant</td><td>2.2</td></tr>
 </table>
-<p>Both the plain croissant and the almond croissant match, even though the word sits at the start of one name and at the end of the other, and even though one is written with a capital letter: that is what the I of <code>ILIKE</code> is for. The next section explains.</p>
+<p>Both the plain croissant and the almond croissant match, even though the word sits at the start of one name and at the end of the other, and even though one is written with an uppercase letter: that is what the I of <code>ILIKE</code> is for. The next section explains.</p>
 
 <div class="task">
-<p class="task-q"><b>Your turn.</b> Which products have a name that starts with a capital C? Show the name. &middot; Expected: 6 rows.</p>
+<p class="task-q"><b>Your turn.</b> Which products have a name that starts with an uppercase C? Show the name. &middot; Expected: 6 rows.</p>
 <details class="solution"><summary>Solution</summary>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">name</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">product</span>
@@ -137,7 +137,7 @@
 </div>
 
 <h2 id="case-like-and-ilike">Case: LIKE and ILIKE</h2>
-<p>The game's terminal follows PostgreSQL: <code>LIKE</code> is <b>case-sensitive</b>, like <code>=</code>, which means that a capital letter and its small form count as different letters, so <code>'%croissant%'</code> finds "Almond croissant" but not "Croissant", and <code>ILIKE</code> is the same pattern match with case ignored. Use <code>LIKE</code> when you know how the text is written, <code>ILIKE</code> when you do not. In plain SQLite, which has no <code>ILIKE</code>, write <code>lower(name) LIKE '%croissant%'</code> instead.</p>
+<p>The game's terminal follows PostgreSQL: <code>LIKE</code> is <b>case-sensitive</b>, like <code>=</code>. An uppercase letter and its lowercase form count as different letters, so <code>'%croissant%'</code> finds "Almond croissant" but not "Croissant". <code>ILIKE</code> is the same pattern match with case ignored. Use <code>LIKE</code> when you know how the text is written, <code>ILIKE</code> when you do not. In plain SQLite, which has no <code>ILIKE</code>, write <code>lower(name) LIKE '%croissant%'</code> instead.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">name</span>, <span class="sql-id">price</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">product</span>
 <span class="sql-kw">WHERE</span> <span class="sql-id">name</span> <span class="sql-kw">LIKE</span> <span class="sql-str">'%croissant%'</span>
@@ -192,7 +192,7 @@
 <p>That keeps the customers who joined in the first nine days of any month from January to September 2024. Every value in the column has the same length, so the pattern reads like a template.</p>
 
 <h2 id="combining-a-pattern-with-other-conditions">Combining a pattern with other conditions</h2>
-<p><code>LIKE</code> is a <b>condition</b> like any other (something true or false for each row, as in <code>WHERE</code>), so it combines with <code>AND</code>, <code>OR</code> and <code>NOT</code>. <code>NOT LIKE</code> keeps the rows that do not match. A common pattern is to search broadly, then narrow down with a second condition. The bakery's emails are typed as the customers wrote them, some with capitals: <code>ILIKE</code> finds every email at mail.com whatever its case, and <code>NOT LIKE</code> then takes away those written in lower case.</p>
+<p><code>LIKE</code> is a <b>condition</b> like any other (something true or false for each row, as in <code>WHERE</code>), so it combines with <code>AND</code>, <code>OR</code> and <code>NOT</code>. <code>NOT LIKE</code> keeps the rows that do not match. A common pattern is to search broadly, then narrow down with a second condition. The bakery's emails are typed as the customers wrote them, some with uppercase letters: <code>ILIKE</code> finds every email at mail.com whatever its case, and <code>NOT LIKE</code> then takes away those written in lowercase.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">name</span>, <span class="sql-id">email</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">customer</span>
 <span class="sql-kw">WHERE</span> <span class="sql-id">email</span> <span class="sql-kw">ILIKE</span> <span class="sql-str">'%@mail.com'</span>
@@ -203,7 +203,7 @@
 <tr><td>Ben Okafor</td><td>Ben.Okafor@Mail.com</td></tr>
 <tr><td>Farid Haddad</td><td>FARID.HADDAD@MAIL.COM</td></tr>
 </table>
-<p>Read it step by step: emails at mail.com in any case, minus the ones in lower case, leaves the two typed with capitals. A pattern that ends without a <code>%</code> is also defeated by a stray space: Emma Novak's email ends with one, so <code>email LIKE '%post.net'</code> misses it, while <code>trim(email) LIKE '%post.net'</code>, which removes the spaces at both ends first, finds it.</p>
+<p>Read it step by step: emails at mail.com in any case, minus the ones in lowercase, leaves the two typed with uppercase letters. A pattern that ends without a <code>%</code> is also defeated by a stray space: Emma Novak's email ends with one, so <code>email LIKE '%post.net'</code> misses it, while <code>trim(email) LIKE '%post.net'</code>, which removes the spaces at both ends first, finds it.</p>
 
 <h2 id="searching-more-than-one-word">Searching more than one word</h2>
 <p>When you are not sure of the spelling, try several patterns joined with <code>OR</code>, each one short: part of a word, such as <code>ILIKE '%choc%'</code>, catches both "Chocolate eclair" and "Pain au chocolat" at once. Shorter patterns find more rows, longer ones fewer. Run a broad pattern, read what comes back, then tighten it.</p>
@@ -237,6 +237,6 @@
   <span>Help improve the course: allow anonymous usage statistics?</span>
   <span><button id="consent-yes">Yes</button> <button id="consent-no" class="quiet">No</button> <a href="../ritz-affair/privacy.html">Privacy notice</a></span>
 </div>
-<script type="module" src="handbook.js?v=d1c8a1d"></script>
+<script type="module" src="handbook.js?v=98fc600"></script>
 </body>
 </html>

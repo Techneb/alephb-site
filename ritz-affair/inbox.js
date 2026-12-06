@@ -2,8 +2,8 @@
 // draft for each one that left an email (feedback_script.gs: doGet ?list=1&key=, doPost actions draft, redraft, save,
 // send, discard). It talks to the feedback script (FEEDBACK_URL), not the compete board; the passphrase as on every desk
 // page. Pure parts are exported for test_desk.mjs; the page wiring runs only in a browser.
-import { FEEDBACK_URL, wireFeedback } from "./feedback.js?v=d1c8a1d";
-import { askDialog, deskBoard, deskBoardOpened, deskLinks, deskPassphrase, escapeHtml as esc } from "./shared.js?v=d1c8a1d";
+import { FEEDBACK_URL, wireFeedback } from "./feedback.js?v=98fc600";
+import { askDialog, deskBoard, deskBoardOpened, deskLinks, deskUnlock, escapeHtml as esc } from "./shared.js?v=98fc600";
 
 export const FILTERS = [["todo", "To do"], ["replied", "Replied"], ["discarded", "Discarded"], ["all", "All"]];
 // A status's filter: "" to do, "replied <date>", "discarded <date>" (or the older "done"); anything else the owner
@@ -97,8 +97,7 @@ const say = (msg, bad = false) => { const s = $("status"); s.textContent = msg; 
 async function main() {
   const { board, stored } = deskBoard();
   deskLinks(board, stored);
-  const key = await deskPassphrase($("passgate"));
-  if (!key) { say("The desk is locked: reload the page to try again.", true); return; }
+  const key = await deskUnlock($("passgate"));
   await deskBoardOpened({ board, stored }, key);
   $("inbox").hidden = false;
   let rows = [], filter = "todo";

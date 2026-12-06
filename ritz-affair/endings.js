@@ -1,13 +1,13 @@
 // site/endings.js -- the ends of the two parts (learn mode): the extra editions with their films, the Part II ending,
 // the certificate, the share line. Each takes the state and data it shows plus hooks into the game
 // ({ save, chapter, reset }) instead of reading the game's globals. Side-effect free at import.
-import { BADGES, rank } from "./badges.js?v=d1c8a1d";
-import { part1Done, partStats } from "./state.js?v=d1c8a1d";
-import { portraitSrc } from "./suspects.js?v=d1c8a1d";
-import { esc, richText, ICON_ATTRS, asset } from "./ui.js?v=d1c8a1d";
-import { t, lang } from "./i18n.js?v=d1c8a1d";
-import { useFeature } from "./stats.js?v=d1c8a1d";
-import { GAME_URL } from "./shared.js?v=d1c8a1d";
+import { BADGES, rank } from "./badges.js?v=98fc600";
+import { part1Done, partStats } from "./state.js?v=98fc600";
+import { portraitSrc } from "./suspects.js?v=98fc600";
+import { esc, richText, ICON_ATTRS, asset } from "./ui.js?v=98fc600";
+import { t, lang } from "./i18n.js?v=98fc600";
+import { useFeature } from "./stats.js?v=98fc600";
+import { GAME_URL } from "./shared.js?v=98fc600";
 
 const $ = id => document.getElementById(id);
 
@@ -41,7 +41,7 @@ export function showExtra(state, data, { save, chapter }) {
     '<div class="extra-badge"><div class="label">' + t("BADGE") + '</div><b>' + esc(t(badge[0])) + "</b> " + esc(t(badge[1])) +
     '<div class="muted">' + t("Part I in {n} queries. Rank: {rank}", { n: p1.queries, rank: esc(t(rank(p1.queries))) }) + "</div></div>" +
     '<button id="btn-extra">' + t("Continue") + '</button></div>';
-  el.hidden = false;
+  el.hidden = false; el.scrollTop = 0;   // #extra is shared: Part II opened where Part I was left, past its film (R5-3)
   const film = wireFilm(el, 1, chapter);
   // Continue closes the edition and announces Part II in a modal (#part2, a native <dialog>: Escape closes it too).
   $("btn-extra").onclick = () => { film.pause(); el.hidden = true; state.extraSeen = true; save(); $("part2").showModal(); };
@@ -72,7 +72,7 @@ export function showExtra2(state, data, { save, chapter, reset }) {
       : t("You found all {all} badges. Ganimard has nothing left to teach you.", { all: BADGES.length })) + "</div>" +
     shareHtml(shareText(t(rank(partStats(state, 1, 8).queries)), partStats(state, 1, 12).queries)) +
     (left ? '<button id="btn-replay">' + t("New investigation") + '</button> ' : "") + '<button id="btn-extra2">' + t("Close") + '</button></div>';
-  el.hidden = false;
+  el.hidden = false; el.scrollTop = 0;   // #extra is shared: Part II opened where Part I was left, past its film (R5-3)
   const film = wireFilm(el, 2, chapter);
   wireShare(el, chapter);
   const close = () => { film.pause(); el.hidden = true; state.extraSeen2 = true; save(); };

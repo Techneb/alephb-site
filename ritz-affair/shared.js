@@ -17,14 +17,16 @@ export const STOP_WORDS = new Set(["the", "a", "suite", "no", "trunk", "mr", "mr
   // French and Spanish labels and articles, accents folded (plan 2026-12-04-french-spanish)
   "le", "la", "les", "el", "los", "las", "du", "del", "sr", "sra", "srta", "don", "dona", "condesa",
   "chambre", "habitacion", "malle", "baul", "plaque", "matricula", "compte", "cuenta", "rapport", "informe",
-  "telegramme", "telegrama", "depeche", "cable", "numero"]);
+  "telegramme", "telegrama", "depeche", "cable", "numero",
+  "number", "nr", "num", "nro"]);
 
 export function normalise(s) {
   // Same rules as normalise() in generate_db.py. Keep both in sync (fixture in chapters.json).
   // A lone letter glues to the digits after it ("A-7", "A 7", "A7" -> "a7") before stop words go, so "a" is not eaten;
   // a trailing STOP is telegram punctuation; an all-digit answer drops leading zeros ("0214" -> "214").
+  // "n\u00b0", "n\u00ba", "n.\u00ba", "n.o" (number) go first, or the lone n would glue to the digits.
   // Accents fold first (NFKD, marks dropped, the oe and ae ligatures spelled out): "Opera" = "Op\u00e9ra".
-  const raw = String(s).toLowerCase().replace(/\u0153/g, "oe").replace(/\u00e6/g, "ae").normalize("NFKD")
+  const raw = String(s).toLowerCase().replace(/\bn(?:\s*\.?\s*[\u00b0\u00ba]|\.o\b)/g, " ").replace(/\u0153/g, "oe").replace(/\u00e6/g, "ae").normalize("NFKD")
     .replace(/\p{M}/gu, "").match(/[a-z0-9]+/g) || [];
   const glued = [];
   for (let i = 0; i < raw.length; i++) {
@@ -94,6 +96,16 @@ export async function deskPassphrase(d, store = globalThis.sessionStorage) {
     };
     input.value = ""; d.returnValue = ""; d.showModal();
   });
+}
+// Every desk page's gate: after Cancel, #locked ("The desk is locked." and an Unlock button) until the passphrase is given.
+export async function deskUnlock(d, locked = document.getElementById("locked"), store = globalThis.sessionStorage) {
+  let key;
+  while (!(key = await deskPassphrase(d, store))) {
+    locked.hidden = false;
+    await new Promise(r => { locked.querySelector("button").onclick = r; });
+  }
+  locked.hidden = true;
+  return key;
 }
 
 // The desk's board URL: ?board= wins over localStorage BOARD_KEY; a link's board is saved there and taken out of the address

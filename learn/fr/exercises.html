@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js" integrity="sha384-DJiKBv+LC78e5InEB+MvFIAH079ynMK/ERTtFUCpDzXhH1Bht7aVfpg3yOVsuYl9" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
   <a href="glossary.html">Glossaire</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Langues"><a href="../exercises.html" hreflang="en" lang="en">English</a> &middot; <span class="current" lang="fr" aria-current="page">Fran&ccedil;ais</span> &middot; <a href="../es/exercises.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Langues"><a href="../exercises.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <span class="current" lang="fr" aria-current="page" title="Fran&ccedil;ais">FR</span> &middot; <a href="../es/exercises.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn">
 <h1>Exercices SQL avec solutions</h1>
@@ -78,7 +78,7 @@
 <li>Choisissez un niveau, <b>Échauffement</b>, <b>Entraînement</b> ou <b>Défi</b>, puis une question dans la liste.</li>
 <li>Écrivez votre requête dans le terminal et appuyez sur <b>Exécuter</b> (Ctrl+Entrée ; Tab complète un nom, Ctrl+F remet la requête en forme). Le schéma montre les tables et leurs clés ; son bouton l'agrandit.</li>
 <li>La page vérifie chaque résultat : les mêmes lignes et les mêmes valeurs que la solution, quels que soient les noms que vous donnez aux colonnes. L'ordre ne compte que si la question en demande un. Une question résolue reçoit une coche, conservée dans ce navigateur.</li>
-<li>Bloqué ? <b>Voir la solution</b> ouvre la réponse expliquée. Une requête refusée dit pourquoi et renvoie à la règle qu'elle a enfreinte : le terminal suit les règles de PostgreSQL.</li>
+<li>Bloqué ? <b>Voir la solution</b> ouvre la solution commentée. Une requête refusée dit pourquoi et renvoie à la règle qu'elle a enfreinte : le terminal suit les règles de PostgreSQL.</li>
 <li>Pour travailler ailleurs, la <a href="database.html">page de la base de la boulangerie</a> donne le script qui recrée les données dans n'importe quel outil SQLite (écrivez-y <code>lower(name) LIKE</code> au lieu de <code>ILIKE</code>).</li>
 </ol>
 </details>
@@ -377,24 +377,24 @@
 <p>La ville se trouve dans <code>customer</code> et les commandes dans <code>orders</code> : la jointure vient donc en premier et le regroupement après. Chaque ligne de la jointure est une commande, et c'est pourquoi <code>COUNT(*)</code> compte des commandes.</p>
 </details>
 
-<p class="exercise" id="takings-per-day"><b>10. Recettes par jour.</b> Pour chaque jour du lundi 23 au dimanche 29 mars qui a eu des commandes, à combien se sont élevées les lignes de commande de ce jour (pour chaque ligne, la quantité multipliée par le prix payé sur cette ligne, remboursements mis à part) ? Arrondissez le total de chaque jour à deux décimales. (<a href="joins.html">JOIN</a>, <a href="group-by-having.html">GROUP BY</a>) &middot; Attendu : 6 lignes.</p>
+<p class="exercise" id="takings-per-day"><b>10. Recettes par jour.</b> Pour chaque jour du lundi 9 au dimanche 15 mars qui a eu des commandes, à combien se sont élevées les lignes de commande de ce jour (pour chaque ligne, la quantité multipliée par le prix payé sur cette ligne, remboursements mis à part) ? Arrondissez le total de chaque jour à deux décimales. (<a href="joins.html">JOIN</a>, <a href="group-by-having.html">GROUP BY</a>) &middot; Attendu : 6 lignes.</p>
 <details class="solution"><summary>Solution</summary>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">o</span>.<span class="sql-id">day</span>, <span class="sql-fn">ROUND</span>(<span class="sql-fn">SUM</span>(<span class="sql-id">oi</span>.<span class="sql-id">quantity</span> * <span class="sql-id">oi</span>.<span class="sql-id">unit_price</span>), <span class="sql-num">2</span>) <span class="sql-kw">AS</span> <span class="sql-id">takings</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">orders</span> <span class="sql-kw">AS</span> <span class="sql-id">o</span>
 <span class="sql-kw">JOIN</span> <span class="sql-id">order_item</span> <span class="sql-kw">AS</span> <span class="sql-id">oi</span> <span class="sql-kw">ON</span> <span class="sql-id">oi</span>.<span class="sql-id">order_id</span> = <span class="sql-id">o</span>.<span class="sql-id">id</span>
-<span class="sql-kw">WHERE</span> <span class="sql-id">o</span>.<span class="sql-id">day</span> <span class="sql-kw">BETWEEN</span> <span class="sql-str">'2026-03-23'</span> <span class="sql-kw">AND</span> <span class="sql-str">'2026-03-29'</span>
+<span class="sql-kw">WHERE</span> <span class="sql-id">o</span>.<span class="sql-id">day</span> <span class="sql-kw">BETWEEN</span> <span class="sql-str">'2026-03-09'</span> <span class="sql-kw">AND</span> <span class="sql-str">'2026-03-15'</span>
 <span class="sql-kw">GROUP</span> <span class="sql-kw">BY</span> <span class="sql-id">o</span>.<span class="sql-id">day</span>
 <span class="sql-kw">ORDER</span> <span class="sql-kw">BY</span> <span class="sql-id">o</span>.<span class="sql-id">day</span>;</code></pre>
 <table class="result">
 <tr><th>day</th><th>takings</th></tr>
-<tr><td>2026-03-23</td><td>125.8</td></tr>
-<tr><td>2026-03-24</td><td>100.7</td></tr>
-<tr><td>2026-03-25</td><td>95.5</td></tr>
-<tr><td>2026-03-26</td><td>125.5</td></tr>
-<tr><td>2026-03-28</td><td>138.2</td></tr>
-<tr><td>2026-03-29</td><td>159.0</td></tr>
+<tr><td>2026-03-09</td><td>102.7</td></tr>
+<tr><td>2026-03-10</td><td>155.3</td></tr>
+<tr><td>2026-03-11</td><td>86.8</td></tr>
+<tr><td>2026-03-12</td><td>98.4</td></tr>
+<tr><td>2026-03-14</td><td>130.3</td></tr>
+<tr><td>2026-03-15</td><td>123.7</td></tr>
 </table>
-<p>L'argent d'une ligne, c'est sa quantité multipliée par <code>unit_price</code>, le prix payé sur cette ligne : <code>product</code> n'est donc pas nécessaire. Le vendredi 27 mars manque parce que la boulangerie est fermée le vendredi et que personne n'a commandé : un groupe a besoin de lignes. La <a href="ctes.html">page des CTE</a> construit un calendrier qui montre un tel jour avec zéro, et l'exercice 22 en utilise un.</p>
+<p>L'argent d'une ligne, c'est sa quantité multipliée par <code>unit_price</code>, le prix payé sur cette ligne : <code>product</code> n'est donc pas nécessaire. Le vendredi 13 mars manque parce que la boulangerie est fermée le vendredi et que personne n'a commandé : un groupe a besoin de lignes. La <a href="ctes.html">page des CTE</a> construit un calendrier qui montre un tel jour avec zéro, et l'exercice 22 en utilise un.</p>
 </details>
 
 <p class="exercise" id="the-price-rise"><b>11. La hausse des prix.</b> Sur certaines lignes de commande, le prix payé diffère du prix actuel du produit au catalogue. Quels produits, et pour chacun, quel prix payé sur ces lignes et quel prix actuel ? Donnez une ligne par produit et par prix payé. (<a href="joins.html">JOIN</a>, <a href="select-where.html">SELECT et WHERE</a>) &middot; Attendu : 3 lignes.</p>
@@ -432,7 +432,7 @@
 <p>L'heure, ce sont les deux premiers caractères de la colonne <code>time</code>. La garder sous forme de texte convient pour regrouper et pour trier, parce que chaque heure a deux chiffres ; un <code>CAST</code> ne serait nécessaire que pour un calcul. Deux heures ont le même compte : c'est pourquoi la question dit comment les ordonner, et pourquoi <code>hour</code> suit <code>orders DESC</code> dans l'<code>ORDER BY</code>.</p>
 </details>
 
-<p class="exercise" id="referred-from-afar"><b>13. Parrainés de loin.</b> Parmi les clients inscrits en 2026, affichez ceux qui ont été parrainés par quelqu'un qui habite une autre ville, avec les deux villes. (<a href="joins.html">Auto-jointures</a>) &middot; Attendu : 4 lignes.</p>
+<p class="exercise" id="referred-from-afar" data-need="0,1,3"><b>13. Parrainés de loin.</b> Parmi les clients inscrits en 2026, affichez ceux qui ont été parrainés par quelqu'un qui habite une autre ville, avec les deux villes. (<a href="joins.html">Auto-jointures</a>) &middot; Attendu : 4 lignes.</p>
 <details class="solution"><summary>Solution</summary>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">newcomer</span>.<span class="sql-id">name</span>, <span class="sql-id">newcomer</span>.<span class="sql-id">town</span>, <span class="sql-id">referrer</span>.<span class="sql-id">name</span> <span class="sql-kw">AS</span> <span class="sql-id">referrer</span>, <span class="sql-id">referrer</span>.<span class="sql-id">town</span> <span class="sql-kw">AS</span> <span class="sql-id">referrer_town</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">customer</span> <span class="sql-kw">AS</span> <span class="sql-id">newcomer</span>
@@ -470,7 +470,7 @@
 <p>Les deux jointures doivent être des <code>LEFT</code> : une jointure interne vers le responsable écarterait la patronne, et une jointure interne vers les commandes écarterait le boulanger qui ne sert jamais. <code>COUNT(o.id)</code> ne compte que les lignes où une commande a été trouvée, si bien que la ligne du boulanger compte 0, là où <code>COUNT(*)</code> dirait 1.</p>
 </details>
 
-<p class="exercise" id="morning-people"><b>15. Les lève-tôt.</b> Pour chaque ville, affichez côte à côte le nombre de commandes que ses clients ont passées avant neuf heures et le nombre passé à neuf heures ou plus tard. (<a href="case-when.html">CASE WHEN</a>) &middot; Attendu : 3 lignes.</p>
+<p class="exercise" id="morning-people"><b>15. Les lève-tôt.</b> Pour chaque ville, affichez côte à côte le nombre de commandes que ses clients ont passées avant neuf heures et le nombre de celles passées à neuf heures ou plus tard. (<a href="case-when.html">CASE WHEN</a>) &middot; Attendu : 3 lignes.</p>
 <details class="solution"><summary>Solution</summary>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">c</span>.<span class="sql-id">town</span>,
        <span class="sql-fn">SUM</span>(<span class="sql-kw">CASE</span> <span class="sql-kw">WHEN</span> <span class="sql-id">o</span>.<span class="sql-id">time</span> &lt; <span class="sql-str">'09:00'</span> <span class="sql-kw">THEN</span> <span class="sql-num">1</span> <span class="sql-kw">ELSE</span> <span class="sql-num">0</span> <span class="sql-kw">END</span>) <span class="sql-kw">AS</span> <span class="sql-id">before_nine</span>,
@@ -587,7 +587,7 @@
 <p>Joindre les lignes et les remboursements dans une seule requête les multiplie : chaque remboursement d'un jour se répète sur chaque ligne de ce jour, et sa somme sort plusieurs fois trop grande. Additionner d'abord chaque table de son côté, une ligne par jour dans chaque CTE, et ne joindre les deux qu'ensuite garde les deux totaux justes. La jointure est un <code>LEFT JOIN</code> parce que le dimanche 22 mars n'a eu aucun remboursement, et <code>COALESCE</code> change son total manquant en 0, pour que la soustraction ne donne pas NULL.</p>
 </details>
 
-<p class="exercise" id="best-seller-of-each-category" data-need="1"><b>20. La meilleure vente de chaque catégorie.</b> Pour chaque catégorie, lequel des produits vendus au moins une fois a écoulé le plus de pièces sur les quatre semaines ? Gardez les égalités, s'il y en a. (<a href="window-functions.html">Fonctions de fenêtrage</a>) &middot; Attendu : 4 lignes.</p>
+<p class="exercise" id="best-seller-of-each-category" data-need="1"><b>20. La meilleure vente de chaque catégorie.</b> Pour chaque catégorie, lequel des produits vendus au moins une fois s'est vendu au plus grand nombre de pièces sur les quatre semaines ? Gardez les égalités, s'il y en a. (<a href="window-functions.html">Fonctions de fenêtrage</a>) &middot; Attendu : 4 lignes.</p>
 <details class="solution"><summary>Solution</summary>
 <pre><code><span class="sql-kw">WITH</span> <span class="sql-id">sold</span> <span class="sql-kw">AS</span> (
   <span class="sql-kw">SELECT</span> <span class="sql-id">p</span>.<span class="sql-id">category</span>, <span class="sql-id">p</span>.<span class="sql-id">name</span>, <span class="sql-fn">SUM</span>(<span class="sql-id">oi</span>.<span class="sql-id">quantity</span>) <span class="sql-kw">AS</span> <span class="sql-id">pieces</span>
@@ -644,7 +644,7 @@
 <pre><code><span class="sql-kw">WITH</span> <span class="sql-kw">RECURSIVE</span> <span class="sql-fn">calendar</span>(<span class="sql-id">n</span>, <span class="sql-id">day</span>) <span class="sql-kw">AS</span> (
   <span class="sql-kw">SELECT</span> <span class="sql-num">2</span>, <span class="sql-str">'2026-03-02'</span>
   <span class="sql-kw">UNION</span> <span class="sql-kw">ALL</span>
-  <span class="sql-kw">SELECT</span> <span class="sql-id">n</span> + <span class="sql-num">1</span>, <span class="sql-str">'2026-03-'</span> || <span class="sql-kw">RIGHT</span>(<span class="sql-str">'0'</span> || (<span class="sql-id">n</span> + <span class="sql-num">1</span>), <span class="sql-num">2</span>)
+  <span class="sql-kw">SELECT</span> <span class="sql-id">n</span> + <span class="sql-num">1</span>, <span class="sql-str">'2026-03-'</span> || <span class="sql-kw">CASE</span> <span class="sql-kw">WHEN</span> <span class="sql-id">n</span> + <span class="sql-num">1</span> &lt; <span class="sql-num">10</span> <span class="sql-kw">THEN</span> <span class="sql-str">'0'</span> <span class="sql-kw">ELSE</span> <span class="sql-str">''</span> <span class="sql-kw">END</span> || (<span class="sql-id">n</span> + <span class="sql-num">1</span>)
   <span class="sql-kw">FROM</span> <span class="sql-id">calendar</span>
   <span class="sql-kw">WHERE</span> <span class="sql-id">n</span> &lt; <span class="sql-num">29</span>
 )
@@ -706,7 +706,7 @@
   <span>Aidez à améliorer le cours : acceptez-vous des statistiques d'utilisation anonymes ?</span>
   <span><button id="consent-yes">Oui</button> <button id="consent-no" class="quiet">Non</button> <a href="../../ritz-affair/fr/privacy.html">Confidentialité</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
-<script type="module" src="../exercises.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
+<script type="module" src="../exercises.js?v=98fc600"></script>
 </body>
 </html>

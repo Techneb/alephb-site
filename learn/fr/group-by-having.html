@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -46,7 +46,7 @@
 </header>
 <!-- menu: colour_learn.mjs -->
 <nav class="learn-menu"><a href="./">Sommaire</a> &middot;
-  <details class="learn-chapters"><summary class="current">Leçons: 7. GROUP BY</summary><ol>
+  <details class="learn-chapters"><summary class="current">Leçons : 7. GROUP BY</summary><ol>
     <li><a href="database.html">1. Base de données</a></li>
     <li><a href="schema.html">2. Schéma</a></li>
     <li><a href="select-where.html">3. SELECT</a></li>
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossaire</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Langues"><a href="../group-by-having.html" hreflang="en" lang="en">English</a> &middot; <span class="current" lang="fr" aria-current="page">Fran&ccedil;ais</span> &middot; <a href="../es/group-by-having.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Langues"><a href="../group-by-having.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <span class="current" lang="fr" aria-current="page" title="Fran&ccedil;ais">FR</span> &middot; <a href="../es/group-by-having.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -104,7 +104,7 @@
 <!-- /side menu -->
 <h1>GROUP BY, fonctions d'agrégation et HAVING</h1>
 <p class="game-label">Jeu : chapitres <a href="../../ritz-affair/">IV</a>, <a href="../../ritz-affair/">VI</a> et <a href="../../ritz-affair/">VII</a></p>
-<p class="lede">Jusqu'ici, chaque requête renvoyait des lignes de la table. Une <b>fonction d'agrégation</b> prend plusieurs lignes et rend un seul chiffre à leur sujet : combien, quel total, la plus grande, la moyenne.</p>
+<p class="lede">Jusqu'ici, chaque requête renvoyait des lignes de la table. Une <b>fonction d'agrégation</b> prend plusieurs lignes et rend un seul nombre à leur sujet : combien, quel total, la plus grande, la moyenne.</p>
 
 <h2 id="aggregate-functions">Fonctions d'agrégation</h2>
 <p>Cinq fonctions font l'essentiel du travail : <code>COUNT</code> (combien), <code>SUM</code> (le total), <code>AVG</code> (la moyenne), <code>MIN</code> et <code>MAX</code> (la plus petite et la plus grande). Employée seule, chacune ramène tout le résultat à une seule ligne. <code>COUNT(*)</code> compte les lignes ; <code>COUNT(colonne)</code> compte les lignes où cette colonne n'est pas NULL ; <code>COUNT(DISTINCT colonne)</code> compte les valeurs différentes. Les exemples s'exécutent sur la base présentée sur la <a href="database.html">page de la base de la boulangerie</a>.</p>
@@ -165,7 +165,7 @@
 <tr><td>pâtisserie</td><td>7</td><td>Financier à la pistache</td></tr>
 <tr><td>viennoiserie</td><td>7</td><td>Brioche</td></tr>
 </table>
-<p>La même règle vaut sans <code>GROUP BY</code> : une fonction d'agrégation ramène toute la table à une ligne, si bien que <code>SELECT category, COUNT(*) FROM product</code> est faux aussi, tout comme <code>SELECT *</code> avec <code>GROUP BY</code>, sauf si vous regroupez par la clé primaire. C'est la seule exception : quand vous regroupez par la <b>clé primaire</b> d'une table, la colonne dont la valeur désigne une ligne et aucune autre (l'<code>id</code>), toutes les autres colonnes de cette table ont une seule valeur par groupe, et vous pouvez les sélectionner. Ici la requête compte les commandes de chaque client ; <code>LIMIT 5</code> garde les cinq plus fidèles, et la coupure est nette : le cinquième a 17 commandes, le sixième 16. S'ils avaient été <b>à égalité</b> (avec le même nombre), <code>c.id</code> en aurait choisi un et écarté l'autre sans rien dire.</p>
+<p>La même règle vaut sans <code>GROUP BY</code> : une fonction d'agrégation ramène toute la table à une ligne, si bien que <code>SELECT category, COUNT(*) FROM product</code> est faux aussi, tout comme <code>SELECT *</code> avec <code>GROUP BY</code>, sauf si vous regroupez par la clé primaire. C'est la seule exception : quand vous regroupez par la <b>clé primaire</b> d'une table, la colonne dont la valeur désigne une ligne et aucune autre (l'<code>id</code>), toutes les autres colonnes de cette table ont une seule valeur par groupe, et vous pouvez les sélectionner. Ici la requête compte les commandes de chaque client en lisant deux tables ensemble avec un <a href="joins.html">JOIN</a>, que la page suivante explique : chaque commande est associée à son client, et <code>c</code> et <code>o</code> sont des noms courts pour les deux tables. <code>LIMIT 5</code> garde les cinq plus fidèles, et la coupure est nette : le cinquième a 17 commandes, le sixième 16. S'ils avaient été <b>à égalité</b> (avec le même nombre), <code>c.id</code> en aurait choisi un et écarté l'autre sans rien dire.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">c</span>.<span class="sql-id">id</span>, <span class="sql-id">c</span>.<span class="sql-id">name</span>, <span class="sql-fn">COUNT</span>(*) <span class="sql-kw">AS</span> <span class="sql-id">orders</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">customer</span> <span class="sql-kw">AS</span> <span class="sql-id">c</span>
 <span class="sql-kw">JOIN</span> <span class="sql-id">orders</span> <span class="sql-kw">AS</span> <span class="sql-id">o</span> <span class="sql-kw">ON</span> <span class="sql-id">o</span>.<span class="sql-id">customer_id</span> = <span class="sql-id">c</span>.<span class="sql-id">id</span>
@@ -268,7 +268,7 @@
 <span class="sql-kw">FROM</span> <span class="sql-id">product</span>
 <span class="sql-kw">GROUP</span> <span class="sql-kw">BY</span> <span class="sql-id">category</span>
 <span class="sql-kw">ORDER</span> <span class="sql-kw">BY</span> <span class="sql-id">price</span> <span class="sql-kw">DESC</span>;</code></pre>
-<div class="refusal"><code>ERROR: column "product.price" must appear in the GROUP BY clause or be used in an aggregate function</code> Après GROUP BY, chaque ligne est un groupe, donc ORDER BY n'accepte que les colonnes groupées, les agrégats ou les alias du SELECT : triez par MAX(product.price), ou ajoutez product.price à GROUP BY.</div>
+<div class="refusal"><code>ERROR: column "product.price" must appear in the GROUP BY clause or be used in an aggregate function</code> Après GROUP BY, chaque ligne est un groupe, donc ORDER BY n'accepte que les colonnes regroupées, les agrégats ou les alias du SELECT : triez par MAX(product.price), ou ajoutez product.price à GROUP BY.</div>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">category</span>, <span class="sql-fn">COUNT</span>(*) <span class="sql-kw">AS</span> <span class="sql-id">products</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">product</span>
 <span class="sql-kw">GROUP</span> <span class="sql-kw">BY</span> <span class="sql-id">category</span>
@@ -315,6 +315,6 @@
   <span>Aidez à améliorer le cours : acceptez-vous des statistiques d'utilisation anonymes ?</span>
   <span><button id="consent-yes">Oui</button> <button id="consent-no" class="quiet">Non</button> <a href="../../ritz-affair/fr/privacy.html">Confidentialité</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

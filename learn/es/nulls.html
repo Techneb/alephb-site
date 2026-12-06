@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glosario</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Idiomas"><a href="../nulls.html" hreflang="en" lang="en">English</a> &middot; <a href="../fr/nulls.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <span class="current" lang="es" aria-current="page">Espa&ntilde;ol</span></nav>
+<nav class="lang-switch" aria-label="Idiomas"><a href="../nulls.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <a href="../fr/nulls.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <span class="current" lang="es" aria-current="page" title="Espa&ntilde;ol">ES</span></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -325,7 +325,7 @@
 <p>Escribir <code>= NULL</code> o <code>&lt;&gt; NULL</code> en lugar de <code>IS NULL</code> o <code>IS NOT NULL</code>. Olvidar que <code>&lt;&gt;</code> y <code>NOT</code> también descartan las filas con NULL. Usar <code>COUNT(*)</code> después de una combinación izquierda y contar las filas rellenadas. Usar <code>NOT IN</code> con una subconsulta cuya columna puede ser NULL. Esperar que <code>SUM</code> de nada sea 0. Sustituir con <code>COALESCE</code> un valor desconocido por uno inventado antes de un cálculo. Guardar el texto <code>'ninguno'</code> o <code>'N/D'</code> en lugar de NULL, con lo que <code>IS NULL</code> no encuentra esas filas y <code>COUNT(columna)</code> las cuenta.</p>
 
 <p class="try-it"><b>Pruébalo:</b> <a href="exercises.html#back-again">De vuelta</a>, <a href="exercises.html#untidy-emails">Correos desordenados</a> y <a href="exercises.html#money-back">Dinero devuelto</a>, en la página de ejercicios.</p>
-<p class="in-game"><b>En el juego:</b> los archivos registran un valor ausente como NULL, igual que la panadería; el capítulo X, <i>Nunca vistos juntos</i>, y el capítulo XI, <i>El silencio</i>, son donde más importan las reglas de esta página.</p>
+<p class="in-game"><b>En el juego:</b> los archivos registran un valor ausente como NULL, igual que la panadería; las reglas de esta página importan sobre todo en el capítulo X, <i>Nunca vistos juntos</i>, y en el capítulo XI, <i>El silencio</i>.</p>
 <!-- pager: colour_learn.mjs -->
 <nav class="learn-pager"><a class="prev" href="joins.html">Anterior: JOIN, LEFT JOIN y autocombinaciones</a><a class="next" href="case-when.html">Siguiente: CASE WHEN</a></nav>
 <!-- /pager -->
@@ -335,6 +335,6 @@
   <span>Ayuda a mejorar el curso: ¿permites estadísticas de uso anónimas?</span>
   <span><button id="consent-yes">Sí</button> <button id="consent-no" class="quiet">No</button> <a href="../../ritz-affair/es/privacy.html">Privacidad</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -46,7 +46,7 @@
 </header>
 <!-- menu: colour_learn.mjs -->
 <nav class="learn-menu"><a href="./">Sommaire</a> &middot;
-  <details class="learn-chapters"><summary class="current">Leçons: 6. Dates</summary><ol>
+  <details class="learn-chapters"><summary class="current">Leçons : 6. Dates</summary><ol>
     <li><a href="database.html">1. Base de données</a></li>
     <li><a href="schema.html">2. Schéma</a></li>
     <li><a href="select-where.html">3. SELECT</a></li>
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossaire</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Langues"><a href="../dates-times.html" hreflang="en" lang="en">English</a> &middot; <span class="current" lang="fr" aria-current="page">Fran&ccedil;ais</span> &middot; <a href="../es/dates-times.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Langues"><a href="../dates-times.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <span class="current" lang="fr" aria-current="page" title="Fran&ccedil;ais">FR</span> &middot; <a href="../es/dates-times.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -228,7 +228,7 @@
 </table>
 
 <h2 id="dates-stored-as-numbers">Dates enregistrées en nombres</h2>
-<p>Certains systèmes enregistrent une date sous la forme de l'entier <code>AAAAMMJJ</code> : le 5 mars 2026 s'écrit <code>20260305</code>. Les plus grandes unités occupent les chiffres de gauche : l'ordre numérique est donc celui du calendrier, et les comparaisons fonctionnent exactement comme avec le texte ISO, sans guillemets cette fois, car la valeur est un nombre, et un nombre se compare à un nombre (voir <a href="select-where.html#types">Types</a>). Deux opérations sur les nombres entiers le découpent. Diviser un entier par un autre, <code>/</code>, laisse tomber la partie décimale (7 / 2 donne 3), et <code>%</code> donne le reste de la division (7 % 2 donne 1). Ainsi <code>d / 10000</code> est l'année, <code>d / 100 % 100</code> le mois, <code>d % 100</code> le jour. Le calcul est appliqué ici à un nombre écrit dans la requête, pour montrer l'arithmétique ; <code>CAST(replace(day, '-', '') AS INTEGER)</code> changerait une date ISO en texte en un tel nombre.</p>
+<p>Certains systèmes enregistrent une date sous la forme de l'entier <code>AAAAMMJJ</code> : le 5 mars 2026 s'écrit <code>20260305</code>. Les plus grandes unités occupent les chiffres de gauche : l'ordre numérique est donc celui du calendrier, et les comparaisons fonctionnent exactement comme avec le texte ISO, sans guillemets cette fois, car la valeur est un nombre, et un nombre se compare à un nombre (voir <a href="select-where.html#types">Types</a>). Deux opérations sur les nombres entiers le découpent. Diviser un entier par un autre, <code>/</code>, laisse tomber la partie décimale (7 / 2 donne 3), et <code>%</code> donne le reste de la division (7 % 2 donne 1). Ainsi <code>d / 10000</code> est l'année, <code>d / 100 % 100</code> le mois, <code>d % 100</code> le jour. Le calcul est appliqué ici à un nombre écrit dans la requête, pour montrer l'arithmétique ; <code>CAST(replace(day, '-', '') AS INTEGER)</code> convertirait en un tel nombre une date ISO enregistrée en texte.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-num">20260305</span> / <span class="sql-num">10000</span> <span class="sql-kw">AS</span> <span class="sql-id">year</span>, <span class="sql-num">20260305</span> / <span class="sql-num">100</span> % <span class="sql-num">100</span> <span class="sql-kw">AS</span> <span class="sql-id">month</span>, <span class="sql-num">20260305</span> % <span class="sql-num">100</span> <span class="sql-kw">AS</span> <span class="sql-id">day_of_month</span>;</code></pre>
 <table class="result">
 <tr><th>year</th><th>month</th><th>day_of_month</th></tr>
@@ -269,6 +269,6 @@
   <span>Aidez à améliorer le cours : acceptez-vous des statistiques d'utilisation anonymes ?</span>
   <span><button id="consent-yes">Oui</button> <button id="consent-no" class="quiet">Non</button> <a href="../../ritz-affair/fr/privacy.html">Confidentialité</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

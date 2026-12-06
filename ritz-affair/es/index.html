@@ -29,7 +29,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=d1c8a1d">
+<link rel="stylesheet" href="../style.css?v=98fc600">
+<script>(function () { try { var m = localStorage.getItem("ritz.theme"); if (m === "day" || m === "night") document.documentElement.dataset.mood = m; } catch (e) {} if (/[?&]season=/.test(location.search)) document.documentElement.dataset.season = ""; })();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js" integrity="sha384-DJiKBv+LC78e5InEB+MvFIAH079ynMK/ERTtFUCpDzXhH1Bht7aVfpg3yOVsuYl9" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -43,7 +44,6 @@
     <div class="mast-title">LE PETIT JOURNAL</div>
     <div class="mast-sub">PARÍS &mdash; MAYO DE 1912 &mdash; CINCO CÉNTIMOS</div>
     <nav class="landing-nav muted"><span class="current" aria-current="page" title="El juego">El caso del Ritz</span> &middot; <a href="../../learn/es/" title="Material de aprendizaje: lecciones y ejercicios de SQL">El manual del escribano</a></nav>
-    <nav class="languages" aria-label="Idiomas"><a href="../" hreflang="en" lang="en">English</a> &middot; <a href="../fr/" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <span class="current" lang="es" aria-current="page">Espa&ntilde;ol</span></nav>
     <h1>LA LÁGRIMA DEL CIELO DESAPARECE DEL RITZ</h1>
     <figure class="landing-photo">
       <img src="../landing-pillow.jpg" width="960" height="640" alt="Una tarjeta de visita firmada A. L., sobre una almohada de damasco blanco con borlas doradas">
@@ -69,7 +69,7 @@
     <p class="landing-intro">El caso del Ritz es un juego gratuito de detectives para aprender SQL. Sus doce capítulos van de tu primer <code>SELECT</code> a las combinaciones, las funciones de ventana y las consultas recursivas, y cada respuesta hace avanzar el caso de Ganimard. Los archivos son una base de datos real que funciona en tu navegador, así que no hay nada que instalar ni cuenta que crear. Cada construcción tiene su lección en <a href="../../learn/es/">El manual del escribano</a>, y los docentes pueden organizar una sesión de clase cronometrada desde <a href="../admin.html">La Escribanía</a>.</p>
     <details class="landing-about">
       <summary class="label">ACERCA DE ESTE JUEGO</summary>
-      <p><b>El caso del Ritz es una historia de detectives que se juega escribiendo SQL.</b> París, mayo de 1912: la Lágrima del cielo, un zafiro famoso, ha desaparecido del Hotel Ritz, y el inspector Ganimard necesita un escribano que sepa leer sus archivos. Los archivos son una <b>base de datos SQLite que funciona en tu navegador</b>. No hay nada que instalar ni hace falta cuenta, y en el modo de aprendizaje nada de lo que escribes se envía a un servidor, salvo que inicies sesión para guardar tu progreso.</p>
+      <p><b>El caso del Ritz es una historia de detectives que se juega escribiendo SQL.</b> París, mayo de 1912: la Lágrima del cielo, un zafiro famoso, ha desaparecido del Ritz, y el inspector Ganimard necesita un escribano que sepa leer sus archivos. Los archivos son una <b>base de datos SQLite que funciona en tu navegador</b>. No hay nada que instalar ni hace falta cuenta, y en el modo de aprendizaje nada de lo que escribes se envía a un servidor, salvo que inicies sesión para guardar tu progreso.</p>
       <p>Está escrito para <b>estudiantes de un primer curso de SQL</b> y para <b>docentes</b> que quieran una sesión de clase, con nota o cronometrada, hecha de consultas reales en lugar de preguntas de opción múltiple.</p>
       <p class="landing-sub"><b>Cómo funciona un capítulo</b></p>
       <p>Lees la historia y el objetivo, y después consultas los archivos: informes de policía, el registro del hotel, carreras de taxi, telegramas, transferencias bancarias. Tu primera consulta ya te espera en el terminal:</p>
@@ -108,6 +108,7 @@
   <button id="btn-reset" class="quiet reset-corner" title="Nueva investigación" aria-label="Nueva investigación"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M9.7 9.7L14.5 14.5M4.5 4V7M3 5.5H6"/></svg><span class="btn-text">Nueva investigación</span></button>
   <div id="chapter-menu" class="chapter-menu" hidden></div>
 </header>
+<nav class="lang-switch" aria-label="Idiomas" data-keep-query><a href="../" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <a href="../fr/" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <span class="current" lang="es" aria-current="page" title="Espa&ntilde;ol">ES</span></nav>
 
 <main class="columns">
   <aside class="col-erd">
@@ -190,7 +191,7 @@
 <!-- The clerk's first morning (learn mode, first visit): app.js showPrologue builds lost_property in the browser -->
 <dialog id="prologue" class="part2 prologue" aria-labelledby="prologue-title">
   <div class="label">ANTES DE QUE LLEGUE EL INSPECTOR</div><h2 id="prologue-title">La primera mañana del escribano</h2>
-  <p class="prologue-intro">El jefe de porteros te entrega el libro de objetos perdidos del hotel mientras Ganimard termina su café. Practica con él: nada de lo que contiene es una prueba.</p>
+  <p class="prologue-intro">El jefe de porteros te entrega el libro de objetos perdidos del hotel mientras Ganimard termina su café. Practica con ese libro: nada de lo que contiene es una prueba.</p>
   <p id="prologue-step" class="prologue-step" aria-live="polite"></p>
   <div class="editor"><pre class="sql-hl" aria-hidden="true"></pre><textarea id="prologue-sql" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Consulta SQL"></textarea></div>
   <div class="row"><button type="button" id="prologue-run" autofocus><svg class="icon play" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L13 8L4.5 13.5Z"/></svg><span class="btn-text">Ejecutar</span></button><button type="button" id="prologue-type" class="quiet" hidden>Escríbela por mí</button><span id="prologue-info" class="muted" aria-live="polite"></span></div>
@@ -214,6 +215,6 @@
   <span><button id="consent-yes">Sí</button> <button id="consent-no" class="quiet">No</button> <a href="privacy.html">Privacidad</a></span>
 </div>
 <section id="certificate"></section>
-<script type="module" src="../app.js?v=d1c8a1d"></script>
+<script type="module" src="../app.js?v=98fc600"></script>
 </body>
 </html>

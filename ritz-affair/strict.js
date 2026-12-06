@@ -1,6 +1,6 @@
 // site/strict.js -- the strict terminal's checker (strictCheck) and the rewrites SQLite needs (toSqlite). No DOM and
 // one import (i18n.js, for the why lines), side-effect free: terminal.js runs it on every query; generate_db.sqlite_sql mirrors toSqlite.
-import { t as tr } from "./i18n.js?v=d1c8a1d";   // tr: the checker's own locals are often called t
+import { t as tr } from "./i18n.js?v=98fc600";   // tr: the checker's own locals are often called t
 // --- Strict terminal: PostgreSQL is the yardstick (learn/grammar.html, the hub of the rules) --------------------------------------
 // strictCheck parses a query with the schema in hand and refuses what PostgreSQL would reject but SQLite runs
 // anyway: ungrouped columns, aliases in WHERE, "text" in double quotes, ==, mixed types, a WHERE that is not a
@@ -43,7 +43,7 @@ const refuse = (error, why, anchor) => { throw new Refusal(error, why, anchor); 
 const sqliteOnly = f => tr("{f}() is not standard SQL: use {fix} instead.", { f, fix: tr(SQLITE_FUNCS[f]) });
 
 function sqlTokens(src) {
-  const re = /(\s+|--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*')|("(?:[^"]|"")*")|(`[^`]*`|\[[^\]]*\])|((?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_$]*)|(<=|>=|<>|!=|==|\|\||::|[-+*/%(),.;=<>|&~?:@^!])|([\s\S])/g;
+  const re = /(\s+|--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*')|("(?:[^"]|"")*")|(`[^`]*`|\[[^\]]*\])|((?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([\p{L}_][\p{L}\p{N}_$]*)|(<=|>=|<>|!=|==|\|\||::|[-+*/%(),.;=<>|&~?:@^!])|([\s\S])/gu;
   const out = []; let m;
   while ((m = re.exec(src))) {
     const [v, ws, str, qid, bq, num, word, op] = m;
@@ -132,7 +132,7 @@ function parseSql(src, toks) {
   }
   function stringAlias() {
     const x = peek();
-    if (x.t === "str") refuse('syntax error at or near "' + x.v + '"', tr("A column alias is a name, not a text value: write {bare}, or {quoted} in double quotes to keep spaces or capitals.",
+    if (x.t === "str") refuse('syntax error at or near "' + x.v + '"', tr("A column alias is a name, not a text value: write {bare}, or {quoted} in double quotes to keep spaces or uppercase letters.",
       { bare: "AS " + x.v.slice(1, -1).replace(/\W+/g, "_"), quoted: "AS \"" + x.v.slice(1, -1) + "\"" }), "double-quotes");
   }
   function resultCol() {
@@ -241,7 +241,7 @@ function parseSql(src, toks) {
     while (eat("collate")) {
       const c = ident(true);
       if (!c.q && ["nocase", "rtrim", "binary"].includes(c.name)) refuse('collation "' + c.name + '" for encoding "UTF8" does not exist',
-        tr(c.name === "nocase" ? "{collate} is not standard SQL: to ignore case, compare {lower} with a lower-case value, or use ILIKE." :
+        tr(c.name === "nocase" ? "{collate} is not standard SQL: to ignore case, compare {lower} with a lowercase value, or use ILIKE." :
           c.name === "rtrim" ? "{collate} is not standard SQL: to ignore trailing spaces, use {rtrim} instead." :
           "{collate} is not standard SQL: text already compares exactly as written, so drop {collate}.",
           { collate: "COLLATE " + c.raw, lower: "lower(" + src.slice(e.from, e.to) + ")", rtrim: "rtrim(" + src.slice(e.from, e.to) + ")" }), "like-ilike");
@@ -355,7 +355,7 @@ function analyse(stmts, schema, src) {
         if (r && !r.unknown && !r.loose) return r.type;
         if (r && r.unknown) return null;
         const quoted = n.c.q || (n.t && n.t.q);
-        if (r && r.loose) refuse('column "' + n.c.name + '" does not exist', tr("Names in double quotes keep their exact case, and {name} matches nothing written that way: drop the quotes, or write the name in lower case.",
+        if (r && r.loose) refuse('column "' + n.c.name + '" does not exist', tr("Names in double quotes keep their exact case, and {name} matches nothing written that way: drop the quotes, or write the name in lowercase.",
           { name: text(n) }), "double-quotes");
         const alias = !n.t && cx.aliases && cx.aliases.get(n.c.name);
         if (alias) refuse('column "' + n.c.name + '" does not exist', tr(

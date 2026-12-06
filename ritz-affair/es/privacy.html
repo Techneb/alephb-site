@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=d1c8a1d">
+<link rel="stylesheet" href="../style.css?v=98fc600">
 <style>
   /* Translated from ../privacy.html: change the two together (a parity test compares them). */
   .notice { max-width: 640px; margin: 24px auto 48px; padding: 0 16px; }
@@ -31,6 +31,7 @@
   <div class="mast-sub">PARÍS &mdash; EL CASO DEL RITZ &mdash; <a href="./">VOLVER AL CASO</a></div>
   <nav class="landing-nav muted"><a href="./" title="El juego">El caso del Ritz</a> &middot; <a href="../../learn/es/" title="Material de aprendizaje: lecciones y ejercicios de SQL">El manual del escribano</a></nav>
 </header>
+<nav class="lang-switch" aria-label="Idiomas"><a href="../privacy.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <a href="../fr/privacy.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <span class="current" lang="es" aria-current="page" title="Espa&ntilde;ol">ES</span></nav>
 <main class="notice">
   <h1>Lo que el periódico sabe de ti</h1>
   <p class="dateline muted">Aviso de privacidad, última actualización: 4 de diciembre de 2026</p>
@@ -44,8 +45,8 @@
   cookie.</p>
 
   <h2>Investigar (modo aprendizaje)</h2>
-  <p>Tu progreso, tus notas, tus consultas, tus insignias y tu elección de edición diurna o nocturna se guardan en el almacenamiento local de tu navegador
-  (<code>ritz.learn</code>, <code>ritz.compete</code>, <code>ritz.theme</code>) para que puedas seguir donde lo
+  <p>Tu progreso, tus notas, tus consultas, tus insignias, tu elección de edición diurna o nocturna y el último idioma que elegiste se guardan en el almacenamiento local de tu navegador
+  (<code>ritz.learn</code>, <code>ritz.compete</code>, <code>ritz.theme</code>, <code>ritz.lang</code>) para que puedas seguir donde lo
   dejaste; el manual, la Escribanía y la clasificación leen y escriben la misma elección de edición
   (<code>ritz.theme</code>). Solo tú puedes verlos; si borras los datos de este sitio en tu navegador, se eliminan. Nada de eso se envía
   a ningún sitio, salvo que inicies sesión (consulta Progreso guardado).</p>
@@ -173,7 +174,7 @@
   guarda en su almacenamiento local (<code>ritz.account</code>) y envía a partir de entonces en lugar del de Google.</p>
   <p>También puedes iniciar sesión con una dirección de correo y una contraseña en lugar de Google. Tu contraseña nunca sale de tu
   navegador: la página la convierte en un verificador (PBKDF2-SHA256, 200 000 iteraciones, mezclado con tu dirección) y solo envía
-  eso. Para crear una cuenta o restablecer una contraseña, la página envía tu dirección al mismo script, que le manda por correo un
+  eso. Para crear una cuenta o restablecer una contraseña, la página envía tu dirección al mismo script, que te manda por correo un
   código de 6 dígitos desde contact@alephb.uk a través del Gmail del responsable. La dirección se usa para enviar ese correo y no
   se conserva (salvo que pidas novedades, más abajo). Mientras un código está pendiente, 15 minutos como máximo, el script solo guarda un código calculado a partir de él. La fila de la cuenta
   contiene un código calculado a partir de tu dirección con la clave secreta, en lugar de la dirección, y otro calculado a partir del
@@ -202,9 +203,10 @@
   salgas de la página, y la vuelve a leer cuando se abre una página. El progreso de competición, tu elección sobre las estadísticas y todo lo demás nunca se envían.
   El script guarda una fila por cuenta en la hoja de cálculo de Google Sheets del responsable: el código anterior, cuándo se creó la fila y cuándo se
   actualizó por última vez, la hora del reloj de tu navegador en la última actualización, y las partidas guardadas. Cuando dos dispositivos no coinciden, se conserva la partida más
-  avanzada, de modo que un dispositivo atrasado nunca borra tu progreso; <i>Nueva investigación</i> también empieza de cero la copia guardada.</p>
+  avanzada, de modo que un dispositivo atrasado nunca borra tu progreso; <i>Nueva investigación</i> también empieza de cero la copia guardada, y un dispositivo que conserve la partida anterior no la recupera.</p>
   <p><i>Cerrar sesión</i> (bajo el botón <i>Guardado</i>, arriba a la derecha en el juego y en las páginas del manual)
-  olvida el inicio de sesión en este dispositivo. <i>Borrar mi progreso guardado</i>, en el mismo sitio, quita tu fila de la
+  primero envía a tu cuenta lo último que guardó este navegador, luego olvida el inicio de sesión y quita de este navegador
+  el progreso guardado, para que en un ordenador compartido la siguiente persona empiece de cero. <i>Borrar mi progreso guardado</i>, en el mismo sitio, quita tu fila de la
   hoja de inmediato y cierra tu sesión; la copia de tu navegador permanece hasta que la borres.</p>
 
   <h2>Lo que la página carga desde otros sitios</h2>

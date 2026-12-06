@@ -30,9 +30,9 @@
 <link rel="icon" href="../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="learn.css?v=d1c8a1d">
-<script src="theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="learn.css?v=98fc600">
+<script src="theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossary</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Languages"><span class="current" lang="en" aria-current="page">English</span> &middot; <a href="fr/set-operations.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <a href="es/set-operations.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Languages"><span class="current" lang="en" aria-current="page" title="English">EN</span> &middot; <a href="fr/set-operations.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <a href="es/set-operations.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -103,7 +103,7 @@
 
 <h2 id="union-one-list-from-two-queries">UNION: one list from two queries</h2>
 <p>Write two complete <code>SELECT</code> statements and put <code>UNION</code> between them: the result holds the rows of the first followed by the rows of the second, with <b>duplicates</b> (rows that are exactly alike) removed, so each distinct row appears once. Each half can read its own tables and use its own conditions, which is what makes it useful when one <code>WHERE</code> cannot say both things at once.</p>
-<p>The examples use the bakery database from the <a href="database.html">bakery database page</a>. Say the bakery wants to send a voucher to everyone Alice Turner brought to the shop (the customers whose <code>referred_by</code> is her id, 1), and to everyone who was given a refund. The first half reads one table, the second needs two joins.</p>
+<p>The examples use the bakery database, described on <a href="database.html">its own page</a>. Say the bakery wants to send a voucher to everyone Alice Turner brought to the shop (the customers whose <code>referred_by</code> is her id, 1), and to everyone who was given a refund. The first half reads one table, the second needs two joins.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">name</span> <span class="sql-kw">FROM</span> <span class="sql-id">customer</span> <span class="sql-kw">WHERE</span> <span class="sql-id">referred_by</span> = <span class="sql-num">1</span>
 <span class="sql-kw">UNION</span>
 <span class="sql-kw">SELECT</span> <span class="sql-id">c</span>.<span class="sql-id">name</span>
@@ -219,7 +219,7 @@
 
 <h2 id="intersect-the-rows-both-results-share">INTERSECT: the rows both results share</h2>
 <p><code>INTERSECT</code> keeps only the rows that appear in both results, once each. Which customers of Hillcrest ordered both on a weekday and at the weekend?</p>
-<p>No column says which day of the week a date is, and the functions that compute it differ from one database to the next (PostgreSQL's <code>EXTRACT(DOW FROM ...)</code>, SQLite's <code>strftime</code>, which the game's terminal refuses). Here a little arithmetic does it. Every order falls in March 2026, whose Saturdays are the 7th, 14th, 21st and 28th, so the day of the month divided by 7 leaves a remainder of 0 on a Saturday and 1 on a Sunday (<code>%</code> gives that remainder: 14 % 7 is 0, 15 % 7 is 1): <code>CAST(substr(o.day, 9, 2) AS INTEGER) % 7 IN (0, 1)</code> means "at the weekend" (<code>substr</code> and <code>CAST</code> as on the <a href="dates-times.html">dates page</a>), and <code>NOT IN (0, 1)</code> means a weekday, Monday to Thursday, since the shop is closed on Fridays. A date bound such as <code>day &gt;= '2026-03-07'</code> is not "the weekend": it is every day from the first Saturday on, weekdays of the three later weeks included.</p>
+<p>No column says which day of the week a date is, and the functions that compute it differ from one database to the next (PostgreSQL's <code>EXTRACT(DOW FROM ...)</code>, SQLite's <code>strftime</code>, which the game's terminal refuses). Here a little arithmetic does it. Every order falls in March 2026, whose Saturdays are the 7th, 14th, 21st and 28th. Divide the day of the month by 7 and the remainder is 0 on a Saturday and 1 on a Sunday (<code>%</code> gives that remainder: 14 % 7 is 0, 15 % 7 is 1). So <code>CAST(substr(o.day, 9, 2) AS INTEGER) % 7 IN (0, 1)</code> means "at the weekend" (<code>substr</code> and <code>CAST</code> as on the <a href="dates-times.html">dates page</a>). <code>NOT IN (0, 1)</code> means a weekday, Monday to Thursday, since the shop is closed on Fridays. A date bound such as <code>day &gt;= '2026-03-07'</code> is not "the weekend": it is every day from the first Saturday on, weekdays of the three later weeks included.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">c</span>.<span class="sql-id">name</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">customer</span> <span class="sql-kw">AS</span> <span class="sql-id">c</span>
 <span class="sql-kw">JOIN</span> <span class="sql-id">orders</span> <span class="sql-kw">AS</span> <span class="sql-id">o</span> <span class="sql-kw">ON</span> <span class="sql-id">o</span>.<span class="sql-id">customer_id</span> = <span class="sql-id">c</span>.<span class="sql-id">id</span>
@@ -279,6 +279,6 @@
   <span>Help improve the course: allow anonymous usage statistics?</span>
   <span><button id="consent-yes">Yes</button> <button id="consent-no" class="quiet">No</button> <a href="../ritz-affair/privacy.html">Privacy notice</a></span>
 </div>
-<script type="module" src="handbook.js?v=d1c8a1d"></script>
+<script type="module" src="handbook.js?v=98fc600"></script>
 </body>
 </html>

@@ -30,9 +30,9 @@
 <link rel="icon" href="../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="learn.css?v=d1c8a1d">
-<script src="theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="learn.css?v=98fc600">
+<script src="theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossary</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Languages"><span class="current" lang="en" aria-current="page">English</span> &middot; <a href="fr/schema.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <a href="es/schema.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Languages"><span class="current" lang="en" aria-current="page" title="English">EN</span> &middot; <a href="fr/schema.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <a href="es/schema.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -180,7 +180,7 @@
 <p>A missing value is stored as <b>NULL</b>. It is not zero and not the empty string: it means "unknown". Any comparison with NULL is itself unknown, so <code>WHERE referred_by = 3</code> silently skips the rows where <code>referred_by</code> is NULL, and so does <code>WHERE referred_by &lt;&gt; 3</code>. <b>Aggregates</b>, the functions that turn many rows into one figure (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>), ignore NULLs, except <code>COUNT(*)</code>, which counts rows. Keep this in mind whenever a count looks too small. The <a href="nulls.html">NULL page</a> has the full rules.</p>
 
 <h2 id="schema-common-mistakes" class="mistakes">Common mistakes</h2>
-<p>Starting to write a long query before looking at the tables. Treating an id as a date or a ranking. Joining two tables on columns that merely share a name rather than on an actual foreign key. Assuming a column is never empty. Assuming every value is spelled the same way: a quick <code>SELECT DISTINCT</code> on a text column, which lists each different value once, shows whether "Old Town" is also written "old town" somewhere. The bakery's towns are clean, but its emails are not: a few are in capitals or carry a stray space (see <a href="like.html">LIKE</a>).</p>
+<p>Starting to write a long query before looking at the tables. Treating an id as a date or a ranking. Joining two tables on columns that merely share a name rather than on an actual foreign key. Assuming a column is never empty. Assuming every value is spelled the same way: a quick <code>SELECT DISTINCT</code> on a text column, which lists each different value once, shows whether "Old Town" is also written "old town" somewhere. The bakery's towns are clean, but its emails are not: a few are in uppercase or carry a stray space (see <a href="like.html">LIKE</a>).</p>
 
 <p class="in-game"><b>In the game:</b> the schema beside the terminal grows as chapters reveal new tables, with keys and relationship lines drawn as described here; every chapter starts by reading it.</p>
 <!-- pager: colour_learn.mjs -->
@@ -192,6 +192,6 @@
   <span>Help improve the course: allow anonymous usage statistics?</span>
   <span><button id="consent-yes">Yes</button> <button id="consent-no" class="quiet">No</button> <a href="../ritz-affair/privacy.html">Privacy notice</a></span>
 </div>
-<script type="module" src="handbook.js?v=d1c8a1d"></script>
+<script type="module" src="handbook.js?v=98fc600"></script>
 </body>
 </html>

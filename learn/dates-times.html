@@ -30,9 +30,9 @@
 <link rel="icon" href="../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="learn.css?v=d1c8a1d">
-<script src="theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="learn.css?v=98fc600">
+<script src="theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossary</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Languages"><span class="current" lang="en" aria-current="page">English</span> &middot; <a href="fr/dates-times.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <a href="es/dates-times.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Languages"><span class="current" lang="en" aria-current="page" title="English">EN</span> &middot; <a href="fr/dates-times.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <a href="es/dates-times.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -112,7 +112,7 @@
 <tr><td>Date and time</td><td><code>'2026-03-05 17:45'</code></td><td>TEXT</td></tr>
 <tr><td>Date as a number</td><td><code>20260305</code></td><td>INTEGER</td></tr>
 </table>
-<p>The bakery database (see the <a href="database.html">bakery database page</a>) uses the first two: <code>orders.day</code>, <code>refund.day</code> and <code>customer.joined</code> are <b>ISO dates</b> (year, month, day, in that order, with dashes: the international standard shape), <code>orders.time</code> is a clock time. The schema tells you which shape a column uses; check a few rows too, because the type alone does not say whether a text column holds <code>'2026-03-05'</code> or <code>'5 March 2026'</code>.</p>
+<p>The bakery database (described on <a href="database.html">its own page</a>) uses the first two: <code>orders.day</code>, <code>refund.day</code> and <code>customer.joined</code> are <b>ISO dates</b> (year, month, day, in that order, with dashes: the international standard shape), <code>orders.time</code> is a clock time. The schema tells you which shape a column uses; check a few rows too, because the type alone does not say whether a text column holds <code>'2026-03-05'</code> or <code>'5 March 2026'</code>.</p>
 
 <h2 id="why-text-order-is-calendar-order">Why text order is calendar order</h2>
 <p>Text is compared character by character from the left, the way a dictionary sorts words. The first character that differs decides, and later characters do not matter. An ISO date puts the largest unit first (year, then month, then day), gives each unit a fixed width, and pads with leading zeros (March is <code>03</code>, never <code>3</code>). So the first difference between two dates is always in the largest unit that differs, which is exactly how calendar order works: <code>'2026-03-10'</code> and <code>'2026-03-09'</code> first differ at the ninth character, where <code>1</code> is greater than <code>0</code>, and the tenth of March does come after the ninth.</p>
@@ -269,6 +269,6 @@
   <span>Help improve the course: allow anonymous usage statistics?</span>
   <span><button id="consent-yes">Yes</button> <button id="consent-no" class="quiet">No</button> <a href="../ritz-affair/privacy.html">Privacy notice</a></span>
 </div>
-<script type="module" src="handbook.js?v=d1c8a1d"></script>
+<script type="module" src="handbook.js?v=98fc600"></script>
 </body>
 </html>

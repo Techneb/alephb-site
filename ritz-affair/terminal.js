@@ -2,10 +2,10 @@
 // (runSql: comma-join guard, strict check, sql.js, SQLite's errors explained, the date note), one editor (wireEditor:
 // colouring, Tab completion, Ctrl+Enter, Ctrl+F, Tab, Enter auto-indent), the results table and the database settings.
 // Side-effect free at import; the DOM is touched only inside wireEditor.
-import { strictCheck, toSqlite, ilike, ymd, STRICT_SECTIONS } from "./strict.js?v=d1c8a1d";
-import { esc, PHONE } from "./ui.js?v=d1c8a1d";
-import { t, lang } from "./i18n.js?v=d1c8a1d";
-import { HANDBOOK, HISTORY_MAX } from "./shared.js?v=d1c8a1d";
+import { strictCheck, toSqlite, ilike, ymd, STRICT_SECTIONS } from "./strict.js?v=98fc600";
+import { esc, PHONE } from "./ui.js?v=98fc600";
+import { t, lang } from "./i18n.js?v=98fc600";
+import { HANDBOOK, HISTORY_MAX } from "./shared.js?v=98fc600";
 
 // SQL colouring for the terminal: a <pre> under a transparent textarea (index.html .editor).
 export const SQL_KEYWORDS = new Set(("select from where and or not in is null like ilike glob between join inner left right full outer " +
@@ -14,7 +14,7 @@ export const SQL_KEYWORDS = new Set(("select from where and or not in is null li
   "create table view drop filter window").split(" "));
 export function highlightSql(src) {
   const e = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const re = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*'?|"(?:[^"]|"")*"?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
+  const re = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*'?|"(?:[^"]|"")*"?)|(\b\d+(?:\.\d+)?\b)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu;
   let out = "", m;
   while ((m = re.exec(src))) {
     const [t, com, str, num, word] = m;
@@ -29,7 +29,7 @@ export function highlightSql(src) {
 const SQL_FUNCS = new Set("count sum avg min max abs round length lower upper substr trim replace coalesce ifnull nullif date time strftime rank dense_rank row_number lag lead ntile first_value last_value printf cast".split(" "));
 const JOIN_LEAD = new Set(["left", "right", "inner", "full", "cross", "natural", "outer"]);
 export function formatSql(src) {
-  const re = /(\s+)|(--[^\n]*)|(\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*'?|"(?:[^"]|"")*"?)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
+  const re = /(\s+)|(--[^\n]*)|(\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*'?|"(?:[^"]|"")*"?)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu;
   const parens = [];                                 // true for a subquery "(", false for a call, list or OVER
   let out = "", m, space = false, prev = "", start = true, between = false;
   const depth = () => parens.filter(Boolean).length;
@@ -255,16 +255,16 @@ export function sqliteHelp(message, sql, tables) {
   const names = Object.keys(tables), list = a => a.join(", ");
   const quote = (col, op, value) => t("If {value} is a value, put it in single quotes, as in {example}.", { value, example: col + " " + op + " '" + value.replace(/'/g, "''") + "'" });
   const valueAfter = w => {   // col = Hotel Ritz: the words after a comparison, up to w, none of them a keyword
-    const m = bare.match(new RegExp("([A-Za-z_][\\w.]*)\\s*(=|<>|!=|<=|>=|<|>|\\blike\\b|\\bilike\\b)\\s*((?:[A-Za-z_]\\w*\\s+)*?)" + reEscape(w) + "(?![\\w])", "i"));
+    const m = bare.match(new RegExp("([A-Za-z_][\\w.]*)\\s*(=|<>|!=|<=|>=|<|>|\\blike\\b|\\bilike\\b)\\s*((?:[\\p{L}_][\\p{L}\\p{N}_]*\\s+)*?)" + reEscape(w) + "(?![\\p{L}\\p{N}_])", "iu"));
     return m && !m[3].split(/\s+/).some(x => HELP_STOP.has(x.toLowerCase())) ? quote(m[1], m[2], (m[3] + w).trim()) : "";
   };
   if (CURLY.test(bare)) return { type: "curly_quote", why: t("Your keyboard typed curly quotes ({curly}). SQL reads only the straight quote ': retype it with the plain ' key, or turn off smart punctuation.",
     { curly: "\u2018 \u2019 " + t("or") + " \u201C \u201D" }) };
   let m;
   if (/unrecognized token: "'/.test(message)) return { type: "unterminated", why: t("A text value opens with ' and never closes: end it with a second ', as in 'Paris'.") };
-  if (/incomplete input/.test(message)) return { type: "incomplete", why: t("The query ends before it is finished: look for a missing closing bracket or quote, or an unfinished clause.") };
+  if (/incomplete input/.test(message)) return { type: "incomplete", why: t("The query ends before it is finished: look for a missing closing parenthesis or quote, or an unfinished clause.") };
   if ((m = message.match(/no such table: (?:main\.)?(\S+)/))) {
-    const x = m[1].toLowerCase(), next = (bare.match(new RegExp("\\b" + x + "\\s+([A-Za-z_]\\w*)", "i")) || [])[1];
+    const x = m[1].toLowerCase(), next = (bare.match(new RegExp("\\b" + reEscape(x) + "\\s+([A-Za-z_]\\w*)", "i")) || [])[1];
     const near = names.find(t => next && t === x + "_" + next.toLowerCase()) || names.find(t => t === x.replace(/e?s$/, "") || t + "s" === x || t.replace(/_/g, "") === x.replace(/_/g, ""));
     return { type: "no_table", why: near ? t(near.includes("_") && next ? "The table is called {table}, written with an underscore and no space." : "The table is called {table}.", { table: near }) :
       t("There is no table called {name}. The tables on the schema are: {tables}.", { name: m[1], tables: list(names) }) };
@@ -277,7 +277,7 @@ export function sqliteHelp(message, sql, tables) {
       : t("{name} is not a column of any table in the query.", { name: x })) + (q ? " " + q : "") };
   }
   if ((m = message.match(/near "([^"]*)": syntax error/))) {
-    const w = m[1], va = /^\w+$/.test(w) ? valueAfter(w) : "";
+    const w = m[1], va = /^[\p{L}\p{N}_]+$/u.test(w) ? valueAfter(w) : "";
     const why = va ? t("SQL stopped at {word}.", { word: w }) + " " + va :
       new RegExp(",\\s*" + reEscape(w) + "\\b", "i").test(bare) && /^[a-z]+$/i.test(w) ? t("There is a comma just before {word}: remove it, or add what was meant to follow it.", { word: w }) :
       t("SQL stopped reading at {word}. The mistake is there or just before it: often a missing comma or quote, a misspelt keyword, or clauses in the wrong order.", { word: w ? w : t("the end") });

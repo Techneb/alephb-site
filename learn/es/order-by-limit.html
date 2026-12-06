@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glosario</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Idiomas"><a href="../order-by-limit.html" hreflang="en" lang="en">English</a> &middot; <a href="../fr/order-by-limit.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <span class="current" lang="es" aria-current="page">Espa&ntilde;ol</span></nav>
+<nav class="lang-switch" aria-label="Idiomas"><a href="../order-by-limit.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <a href="../fr/order-by-limit.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <span class="current" lang="es" aria-current="page" title="Espa&ntilde;ol">ES</span></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -81,6 +81,7 @@
       <li><a href="#several-sort-keys">Varias claves de ordenación</a></li>
       <li><a href="#keeping-the-first-rows-limit">Quedarse con las primeras filas: LIMIT</a></li>
       <li><a href="#ties-and-limit">Los empates y LIMIT</a></li>
+      <li><a href="#select-distinct">Cada valor una vez: DISTINCT</a></li>
       <li><a href="#distinct-order">Gramática: DISTINCT y ORDER BY</a></li>
       <li><a href="#limit-offset">Gramática: LIMIT y OFFSET</a></li>
       <li><a href="#order-of-clauses">El orden de las cláusulas</a></li>
@@ -185,6 +186,19 @@
 <p>Ten cuidado cuando dos filas pueden empatar justo donde <code>LIMIT</code> corta la lista: la última fila conservada y la primera descartada pueden tener el mismo valor. Si dos productos cuestan lo mismo y pides <code>LIMIT 1</code>, recibes uno de ellos, y no está definido cuál. En la panadería, el Pan de centeno, los Panecillos de semillas y la Porción de tarta de queso cuestan 3.80, y los dos relámpagos, 2.80. Cuando la pregunta es «qué producto es el más barato», merece la pena comprobar si la segunda fila tiene el mismo precio que la primera: quita el límite, o súbelo a cinco, y lee el principio de la lista con tus propios ojos. Añadir una segunda clave de ordenación, como el nombre o el id, hace al menos que la respuesta sea la misma cada vez que ejecutas la consulta.</p>
 <p>Los valores NULL (un NULL marca un valor ausente, consulta la <a href="nulls.html">página de NULL</a>) también piden atención: en SQLite se ordenan antes que cualquier otro valor en orden ascendente, y después en orden descendente. PostgreSQL hace lo contrario (al final en ascendente, al principio en descendente); escribe <code>NULLS FIRST</code> o <code>NULLS LAST</code> después de la clave de ordenación para decir cuál quieres, y los dos coinciden. Si en una columna pueden faltar valores, el principio de una lista ordenada puede estar lleno de NULL en lugar de los valores reales más pequeños; fíltralos con <code>WHERE ... IS NOT NULL</code> cuando no formen parte de la respuesta.</p>
 
+<h2 id="select-distinct">Cada valor una vez: DISTINCT</h2>
+<p><code>SELECT DISTINCT</code> conserva una sola copia de cada fila distinta del resultado. Los cuarenta clientes viven en solo tres localidades, así que esta consulta devuelve tres filas:</p>
+<pre><code><span class="sql-kw">SELECT</span> <span class="sql-kw">DISTINCT</span> <span class="sql-id">town</span>
+<span class="sql-kw">FROM</span> <span class="sql-id">customer</span>
+<span class="sql-kw">ORDER</span> <span class="sql-kw">BY</span> <span class="sql-id">town</span>;</code></pre>
+<table class="result">
+<tr><th>town</th></tr>
+<tr><td>Casco Viejo</td></tr>
+<tr><td>La Ribera</td></tr>
+<tr><td>Las Lomas</td></tr>
+</table>
+<p>Sin <code>DISTINCT</code>, la misma consulta devuelve cuarenta filas, una por cliente. Con varias columnas, una fila solo cuenta como repetida cuando coinciden todas sus columnas.</p>
+
 <h2 id="distinct-order" class="rule">Gramática: DISTINCT y ORDER BY</h2>
 <p>Una consulta con el borde rojo es una que el terminal del juego rechaza: la respuesta que hay debajo es la del propio terminal, y la consulta que viene después es la versión correcta.</p>
 <p><code>SELECT DISTINCT</code> quita las filas repetidas antes de ordenar, así que la ordenación solo puede usar lo que se seleccionó.</p>
@@ -239,6 +253,6 @@
   <span>Ayuda a mejorar el curso: ¿permites estadísticas de uso anónimas?</span>
   <span><button id="consent-yes">Sí</button> <button id="consent-no" class="quiet">No</button> <a href="../../ritz-affair/es/privacy.html">Privacidad</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

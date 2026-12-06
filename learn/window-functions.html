@@ -30,9 +30,9 @@
 <link rel="icon" href="../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="learn.css?v=d1c8a1d">
-<script src="theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="learn.css?v=98fc600">
+<script src="theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossary</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Languages"><span class="current" lang="en" aria-current="page">English</span> &middot; <a href="fr/window-functions.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <a href="es/window-functions.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Languages"><span class="current" lang="en" aria-current="page" title="English">EN</span> &middot; <a href="fr/window-functions.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <a href="es/window-functions.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -102,7 +102,7 @@
 
 <h2 id="the-idea-of-a-window">The idea of a window</h2>
 <p>Suppose you want each customer's orders numbered first, second, third, in date order. <code>GROUP BY</code> cannot do it, because it collapses each customer into a single row. A <b>window function</b> computes a value for every row using a set of related rows, its <b>window</b>, and leaves the rows as they are.</p>
-<p>The window is described by <code>OVER (...)</code> right after the function. Inside the parentheses, <code>PARTITION BY</code> splits the rows into separate groups, the <b>partitions</b> (one per customer, say), and <code>ORDER BY</code> sets the order inside each group. Both parts are optional: an empty <code>OVER ()</code> means "all rows, in no particular order". Window functions need SQLite 3.25 (2018) or later, which every current SQLite tool and Python include. The examples use the bakery database from the <a href="database.html">bakery database page</a>.</p>
+<p>The window is described by <code>OVER (...)</code> right after the function. Inside the parentheses, <code>PARTITION BY</code> splits the rows into separate groups, the <b>partitions</b> (one per customer, say), and <code>ORDER BY</code> sets the order inside each group. Both parts are optional: an empty <code>OVER ()</code> means "all rows, in no particular order". Window functions need SQLite 3.25 (2018) or later, which every current SQLite tool and Python include. The examples use the bakery database, described on <a href="database.html">its own page</a>.</p>
 
 <h2 id="numbering-and-ranking">Numbering and ranking</h2>
 <p>Three functions give positions. <code>ROW_NUMBER()</code> numbers the rows 1, 2, 3 without gaps or ties. <code>RANK()</code> gives <b>tied</b> rows (rows with the same value in the sort column) the same rank and then skips: 1, 1, 3. <code>DENSE_RANK()</code> gives ties the same rank without skipping: 1, 1, 2. They differ only when the <code>ORDER BY</code> value ties, and here it does at the top: over the four weeks the bakery sold 58 croissants and 58 cinnamon rolls, so the pastries have two best sellers. <code>RANK</code> and <code>DENSE_RANK</code> say so, both 1; <code>ROW_NUMBER</code> must still put one first, and which one is not defined unless you add a second sort key, as the example does with <code>p.name</code> (only in the <code>ROW_NUMBER</code> window, so that <code>RANK</code> and <code>DENSE_RANK</code> still show the tie). Ask "the best seller" with <code>ROW_NUMBER() = 1</code> and you get one of the two, by the alphabet; ask with <code>RANK() = 1</code> and you get both.</p>
@@ -226,6 +226,6 @@
   <span>Help improve the course: allow anonymous usage statistics?</span>
   <span><button id="consent-yes">Yes</button> <button id="consent-no" class="quiet">No</button> <a href="../ritz-affair/privacy.html">Privacy notice</a></span>
 </div>
-<script type="module" src="handbook.js?v=d1c8a1d"></script>
+<script type="module" src="handbook.js?v=98fc600"></script>
 </body>
 </html>

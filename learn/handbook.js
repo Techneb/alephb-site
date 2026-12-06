@@ -1,16 +1,18 @@
 // Usage statistics on every handbook page: the game's consent banner and GA4 (../stats.js, the same ritz.consent
 // answer site-wide) and the reading events, each once per page load. The exercises page adds its own (exercises.js).
 // The ad path (Google's message) applies only where the ad box is, exercises.html; elsewhere the banner asks.
-import { initConsent, useFeature } from "../ritz-affair/stats.js?v=d1c8a1d";
-import { wireFeedback } from "../ritz-affair/feedback.js?v=d1c8a1d";
-import { startSync, wireAccount } from "../ritz-affair/account.js?v=d1c8a1d";
-import { t, useLang } from "../ritz-affair/i18n.js?v=d1c8a1d";
+import { initConsent, useFeature } from "../ritz-affair/stats.js?v=98fc600";
+import { wireFeedback } from "../ritz-affair/feedback.js?v=98fc600";
+import { startSync, wireAccount } from "../ritz-affair/account.js?v=98fc600";
+import { t, useLang, typeset } from "../ritz-affair/i18n.js?v=98fc600";
+import { wireLangSwitch } from "../ritz-affair/ui.js?v=98fc600";
 
-if (typeof document !== "undefined") await useLang(document.documentElement.lang);   // English needs no table
+if (typeof document !== "undefined") { await useLang(document.documentElement.lang); typeset(document.body); }   // English needs no table; French spaces (R7-24)
 
 if (typeof document !== "undefined") {
   initConsent(!!document.getElementById("press-box"));
   wireFeedback(() => useFeature("feedback"));
+  wireLangSwitch();   // EN . FR . ES remembers the choice (ritz.lang)
   startSync().then(() => wireAccount(() => location.reload()));   // the corner Sign in / Saved, as on the game
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("a, button");
@@ -41,7 +43,7 @@ if (typeof document !== "undefined") {
     b.onclick = () => {
       useFeature("try_here");
       b.disabled = true;
-      import("./tasks.js?v=d1c8a1d").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
+      import("./tasks.js?v=98fc600").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
     };
   });
 }

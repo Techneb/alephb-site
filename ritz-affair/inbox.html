@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex">
 <title>Feedback -- The Clerk's Desk</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn/learn.css?v=d1c8a1d">
-<script src="../learn/theme.js?v=d1c8a1d"></script>
-<link rel="stylesheet" href="admin.css?v=d1c8a1d">
+<link rel="stylesheet" href="style.css?v=98fc600">
+<link rel="stylesheet" href="../learn/learn.css?v=98fc600">
+<script src="../learn/theme.js?v=98fc600"></script>
+<link rel="stylesheet" href="admin.css?v=98fc600">
 </head>
 <body>
 <div class="corners">
@@ -30,6 +30,7 @@
   <span class="current" aria-current="page">Feedback</span></nav>
 <main class="desk">
   <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div id="locked" hidden><p>The desk is locked.</p><button id="btn-unlock">Unlock</button></div>
   <div id="inbox" hidden>
     <div class="label-row"><span class="label">FEEDBACK</span><span id="filters" class="days"></span> <button id="reload" class="quiet">Reload</button></div>
     <p class="muted fb-note">Claude drafts a reply to each message with an email within 5 minutes; the draft waits in Gmail (contact@alephb.uk) until you send it here or there.</p>
@@ -48,6 +49,6 @@
   <p id="ask-msg" class="ask-msg"></p>
   <button value="" class="quiet" autofocus>Cancel</button> <button value="ok">Send</button>
 </form></dialog>
-<script type="module" src="inbox.js?v=d1c8a1d"></script>
+<script type="module" src="inbox.js?v=98fc600"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // French interface strings of the game and the handbook, keyed by the English text (site/i18n.js t()).
 // Terms: docs/i18n/terms.md. Vous form. UTF-8, NFC, straight apostrophes, a plain space before : ; ? ! (never a
-// non-breaking one). SQL keywords, table and column names, {placeholders}, tags and entities stay as they are.
+// non-breaking one: i18n.js typeset adds those at display). SQL keywords, table and column names, {placeholders}, tags and entities stay as they are.
 // Keys that map to themselves are SQL or code compared inside a t() call, never shown as prose.
 export default {
   // --- account.js
@@ -47,12 +47,12 @@ export default {
   "Type the 6 digits from the email.": "Tapez les 6 chiffres reçus par e-mail.",
   "Signed in. Your progress in the game and on the handbook's exercises page is saved and follows you to any device where you sign in.":
     "Connexion réussie. Votre progression dans le jeu et sur la page d'exercices du manuel est enregistrée et vous suit sur tout appareil où vous vous connectez.",
-  "Delete the progress saved with your account? This browser keeps its own copy, and you are signed out.":
+  "Delete the progress saved with your account? This browser keeps its own copy, and you will be signed out.":
     "Supprimer la progression enregistrée avec votre compte ? Ce navigateur garde sa propre copie, et votre session sera fermée.",
   "Sign in to keep your progress in the game and on the exercises page on every device you use.":
     "Connectez-vous pour retrouver votre progression dans le jeu et sur la page d'exercices sur tous vos appareils.",
   "Email me about new games and updates (about once a month at most; unsubscribe anytime)":
-    "M'écrire à propos des nouveaux jeux et des mises à jour (une fois par mois environ, au plus ; désinscription à tout moment)",
+    "Recevoir des e-mails sur les nouveaux jeux et les mises à jour (une fois par mois tout au plus ; désinscription possible à tout moment)",
   "That email and password do not match an account.": "Cet e-mail et ce mot de passe ne correspondent à aucun compte.",
   "That code is not right. Check the email and try again.": "Ce code n'est pas le bon. Vérifiez l'e-mail et réessayez.",
   "That code has expired. Ask for a new one.": "Ce code a expiré. Demandez-en un nouveau.",
@@ -60,7 +60,7 @@ export default {
   "No more codes can be sent today. Try again tomorrow.": "Plus aucun code ne peut être envoyé aujourd'hui. Réessayez demain.",
 
   // --- app.js
-  "Start a new investigation? Progress, notes and badges are erased.": "Commencer une nouvelle enquête ? La progression, les notes et les médailles seront effacées.",
+  "Start a new investigation? Your progress, notes and badges will be erased.": "Commencer une nouvelle enquête ? La progression, les notes et les médailles seront effacées.",
   "Progress is not being saved in this browser.": "Ce navigateur n'enregistre pas votre progression.",
   "Not saved": "Non enregistré",
   "Next chapter: {n}": "Chapitre suivant : {n}",
@@ -76,7 +76,7 @@ export default {
   "A NEW SUSPECT": "UN NOUVEAU SUSPECT",
   "Badges: {n} of {all}": "Médailles : {n} sur {all}",
   "Not yet earned.": "Pas encore obtenue.",
-  "Badges, {n} new": "Médailles, {n} nouvelle(s)",
+  "Badges, {n} new": "Médailles (nouvelles : {n})",
   "Badges": "Médailles",
   "The code is accepted. Ganimard has gone home. You have not.": "Le code est accepté. Ganimard est rentré chez lui. Pas vous.",
   "That is not the code. Four words, the first of them STOP, in a telegram nobody was meant to read.":
@@ -90,7 +90,7 @@ export default {
   "Day edition": "Édition de jour",
   "Night edition": "Édition de nuit",
   "The archives are open.": "Les archives sont ouvertes.",
-  "Names for the certificate (both of you):": "Noms à inscrire sur le certificat (vous deux) :",
+  "Names for the certificate (both of you):": "Noms à inscrire sur le certificat (le vôtre et celui de votre binôme) :",
   "MY DEAR CLERK STOP THREE GUESSES STOP GANIMARD GUESSED ONCE IN 1898 AND STILL BLUSHES STOP READ THE OBJECTIVE AGAIN STOP A L":
     "MON CHER GREFFIER STOP TROIS REPONSES AU HASARD STOP GANIMARD A DEVINE UNE FOIS EN 1898 ET EN ROUGIT ENCORE STOP RELISEZ L OBJECTIF STOP A L",
   "MY DEAR CLERK STOP THE DATA DOES NOT CHANGE ITS MIND STOP YOU MIGHT STOP A L":
@@ -136,7 +136,7 @@ export default {
   "CASE CLOSED, TWICE": "AFFAIRE CLASSÉE, DEUX FOIS",
   "CASE CLOSED": "AFFAIRE CLASSÉE",
   "The Prefecture of Police certifies that <b>{names}</b> unmasked Arsene Lupin in {chapters} chapters, {queries} queries, and is hereby ranked <b>{rank}</b>.":
-    "La Préfecture de police certifie qu'Arsène Lupin a été démasqué par <b>{names}</b> en {chapters} chapitres et {queries} requêtes, avec le rang de <b>{rank}</b>.",
+    "La Préfecture de police certifie qu'Arsène Lupin a été démasqué par <b>{names}</b> en {chapters} chapitres et {queries} requêtes, ce qui vaut le rang de <b>{rank}</b>.",
   "the clerk": "le greffier",
   " Part II: {chapters} of 4 chapters, {queries} queries.": " Deuxième partie : {chapters} chapitres sur 4, {queries} requêtes.",
   "NOTES": "NOTES",
@@ -157,7 +157,7 @@ export default {
   "Your message": "Votre message",
   "Email, if you want an answer": "E-mail, si vous souhaitez une réponse",
   "Send": "Envoyer",
-  "The form is not connected yet. Please write to {link}.": "Le formulaire n'est pas encore relié. Écrivez à {link}.",
+  "The form is not connected yet. Please write to {link}.": "Le formulaire n'est pas encore en service. Écrivez à {link}.",
   "Sending...": "Envoi en cours...",
   "Thanks, sent.": "Merci, c'est envoyé.",
   "Too many messages right now. Try again in a few minutes.": "Trop de messages en ce moment. Réessayez dans quelques minutes.",
@@ -170,11 +170,11 @@ export default {
   "The query below asks for every row of the book. Press Run. Each row is one thing a guest left behind.":
     "La requête ci-dessous demande toutes les lignes du registre. Appuyez sur Exécuter. Chaque ligne est un objet oublié par un client.",
   "Well read. Now keep only what was found in the garden: add WHERE found_in = 'Garden' at the end of the query and press Run again.":
-    "Bien lu. Gardez maintenant seulement ce qui a été trouvé dans le jardin : ajoutez WHERE found_in = 'Jardin' à la fin de la requête et appuyez de nouveau sur Exécuter.",
+    "Bien vu. Gardez maintenant seulement ce qui a été trouvé dans le jardin : ajoutez WHERE found_in = 'Jardin' à la fin de la requête et appuyez de nouveau sur Exécuter.",
   "One row is left. What did the guest leave in the garden? Type it in the answer box and press Submit.":
     "Il reste une ligne. Qu'a oublié le client dans le jardin ? Tapez-le dans la case de réponse et appuyez sur Valider.",
   "Correct. That is the job: query, read, answer. The inspector's archives are bigger, and their answers are not on the first page.":
-    "Exact. Voilà le métier : interroger, lire, répondre. Les archives de l'inspecteur sont plus vastes, et leurs réponses ne sont pas à la première page.",
+    "Exact. Voilà le métier : interroger, lire, répondre. Les archives de l'inspecteur sont plus vastes, et leurs réponses ne sont pas en première page.",
   "The schema lists the tables you can query and their columns. More appear as the case goes on.":
     "Le schéma donne les tables que vous pouvez interroger et leurs colonnes. D'autres apparaissent au fil de l'enquête.",
   "Write SQL in the box above and press Run (or Ctrl+Enter). The results appear underneath.":
@@ -200,21 +200,21 @@ export default {
     "En SQL, un nom se met entre guillemets doubles, pas entre accents graves ni entre crochets : écrivez {quoted}, ou le nom seul.",
   "{bad} is not standard SQL: write {good} (the row count first, then how many rows to skip).":
     "{bad} n'est pas du SQL standard : écrivez {good} (d'abord le nombre de lignes, puis combien de lignes sauter).",
-  "A column alias is a name, not a text value: write {bare}, or {quoted} in double quotes to keep spaces or capitals.":
+  "A column alias is a name, not a text value: write {bare}, or {quoted} in double quotes to keep spaces or uppercase letters.":
     "Un alias de colonne est un nom, pas un texte : écrivez {bare}, ou {quoted} entre guillemets doubles pour garder les espaces ou les majuscules.",
   "IS only goes with NULL, TRUE or FALSE: write {eq} to compare with {v}, or {nd} if NULLs must match too.":
     "IS ne s'emploie qu'avec NULL, TRUE ou FALSE : écrivez {eq} pour comparer à {v}, ou {nd} si les NULL doivent aussi correspondre.",
   "{op} is not standard SQL: match patterns with LIKE (case-sensitive, % for any run of characters, _ for one) or ILIKE (the same, ignoring case).":
-    "{op} n'est pas du SQL standard : pour comparer à un motif, utilisez LIKE (sensible à la casse, % pour une suite quelconque de caractères, _ pour un seul) ou ILIKE (le même, sans tenir compte de la casse).",
+    "{op} n'est pas du SQL standard : pour comparer à un motif, utilisez LIKE (sensible à la casse, % pour une suite quelconque de caractères, _ pour un seul) ou ILIKE (identique, mais sans tenir compte de la casse).",
   "nocase": "nocase",
-  "{collate} is not standard SQL: to ignore case, compare {lower} with a lower-case value, or use ILIKE.":
+  "{collate} is not standard SQL: to ignore case, compare {lower} with a lowercase value, or use ILIKE.":
     "{collate} n'est pas du SQL standard : pour ignorer la casse, comparez {lower} à une valeur en minuscules, ou utilisez ILIKE.",
   "rtrim": "rtrim",
   "{collate} is not standard SQL: to ignore trailing spaces, use {rtrim} instead.":
     "{collate} n'est pas du SQL standard : pour ignorer les espaces en fin de texte, utilisez plutôt {rtrim}.",
   "{collate} is not standard SQL: text already compares exactly as written, so drop {collate}.":
     "{collate} n'est pas du SQL standard : le texte se compare déjà tel qu'il est écrit, alors retirez {collate}.",
-  "Names in double quotes keep their exact case, and {name} matches nothing written that way: drop the quotes, or write the name in lower case.":
+  "Names in double quotes keep their exact case, and {name} matches nothing written that way: drop the quotes, or write the name in lowercase.":
     "Un nom entre guillemets doubles garde sa casse exacte, et rien ne s'appelle {name} écrit ainsi : retirez les guillemets, ou écrivez le nom en minuscules.",
   "SELECT": "SELECT",
   "{name} is a name given in SELECT, and one SELECT item cannot use another item's alias: repeat the expression itself, {expr}.":
@@ -270,11 +270,11 @@ export default {
   "{agg} turns all the rows into one, so {name} has no single value to show: add {fix} for one row per {col}, or leave {name} out.":
     "{agg} réduit toutes les lignes à une seule, donc {name} n'a pas de valeur unique à afficher : ajoutez {fix} pour obtenir une ligne par {col}, ou retirez {name}.",
   "After GROUP BY each row is a group, so ORDER BY can only use grouped columns, aggregates or SELECT aliases: sort by {max}, or add {name} to GROUP BY.":
-    "Après GROUP BY, chaque ligne est un groupe, donc ORDER BY n'accepte que les colonnes groupées, les agrégats ou les alias du SELECT : triez par {max}, ou ajoutez {name} à GROUP BY.",
+    "Après GROUP BY, chaque ligne est un groupe, donc ORDER BY n'accepte que les colonnes regroupées, les agrégats ou les alias du SELECT : triez par {max}, ou ajoutez {name} à GROUP BY.",
   "Each row of the result is one group, and {name} can hold several values inside a group: add {name} to GROUP BY, or wrap it in an aggregate such as {max}.":
     "Chaque ligne du résultat est un groupe, et {name} peut prendre plusieurs valeurs dans un même groupe : ajoutez {name} à GROUP BY, ou placez-le dans une fonction d'agrégation comme {max}.",
   "SELECT * lists every column, but after GROUP BY only the grouped columns and aggregates have one value per group: list those instead of *.":
-    "SELECT * demande toutes les colonnes, mais après GROUP BY seules les colonnes groupées et les agrégats ont une valeur par groupe : citez-les à la place de *.",
+    "SELECT * demande toutes les colonnes, mais après GROUP BY seules les colonnes regroupées et les agrégats ont une valeur par groupe : citez-les à la place de *.",
   "DISTINCT removes repeated rows before sorting, so {x} is gone by then: sort by a column you selected, or use GROUP BY and sort by an aggregate such as {min}.":
     "DISTINCT supprime les lignes répétées avant le tri, donc {x} n'existe plus à ce moment-là : triez par une colonne du SELECT, ou utilisez GROUP BY et triez par un agrégat comme {min}.",
   "column {n} of the {which} SELECT ({name}) is {type}": "la colonne {n} du {which} SELECT ({name}) est de type {type}",
@@ -332,7 +332,7 @@ export default {
   "or": "ou",
   "A text value opens with ' and never closes: end it with a second ', as in 'Paris'.":
     "Un texte s'ouvre avec ' et ne se referme jamais : terminez-le par un second ', comme dans 'Paris'.",
-  "The query ends before it is finished: look for a missing closing bracket or quote, or an unfinished clause.":
+  "The query ends before it is finished: look for a missing closing parenthesis or quote, or an unfinished clause.":
     "La requête s'arrête avant d'être complète : cherchez une parenthèse ou un guillemet fermant qui manque, ou une clause inachevée.",
   "The table is called {table}, written with an underscore and no space.": "La table s'appelle {table}, avec un tiret bas et sans espace.",
   "The table is called {table}.": "La table s'appelle {table}.",
@@ -352,14 +352,14 @@ export default {
   "ledgers": "registres",
   "tables": "tables",
   "error": "erreur",
-  "{n} rows": "{n} ligne(s)",
+  "{n} rows": "Lignes : {n}",
 
   // --- learn/exercises.js, learn/handbook.js, learn/tasks.js
   "Show solution": "Voir la solution",
   "Tables: {tables}": "Tables : {tables}",
   "Fix the error first, then run it again.": "Corrigez d'abord l'erreur, puis exécutez de nouveau.",
   "Not this one, but that result answers {titles}.": "Pas celle-ci, mais ce résultat répond à {titles}.",
-  "Not yet: {rows} rows, the question expects {want}.": "Pas encore : {rows} ligne(s), la question en attend {want}.",
+  "Not yet: {rows} rows, the question expects {want}.": "Pas encore. Lignes obtenues : {rows} ; lignes attendues : {want}.",
   "Not yet: the right number of rows, but not the same values or not in the order asked.":
     "Pas encore : le bon nombre de lignes, mais pas les mêmes valeurs, ou pas dans l'ordre demandé.",
   "Not yet: the right number of rows, but not the same values.": "Pas encore : le bon nombre de lignes, mais pas les mêmes valeurs.",
@@ -368,7 +368,7 @@ export default {
     "Le moteur SQL ne s'est pas chargé ({error}) : les questions et les solutions restent sur cette page.",
   "Try it here": "Essayer ici",
   "Could not load: try again": "Chargement impossible : réessayez",
-  "Not yet: {rows} rows, the task expects {want}.": "Pas encore : {rows} ligne(s), l'exercice en attend {want}.",
+  "Not yet: {rows} rows, the task expects {want}.": "Pas encore. Lignes obtenues : {rows} ; lignes attendues : {want}.",
   "Your SQL query for this task": "Votre requête SQL pour cet exercice",
   "Run": "Exécuter",
   "Solved": "Résolu",
@@ -381,9 +381,9 @@ export default {
   "Write a query in the box above and press Run (or Ctrl+Enter). Tab completes table and column names.":
     "Écrivez une requête dans la zone ci-dessus et appuyez sur Exécuter (ou Ctrl+Entrée). La touche Tab complète les noms de tables et de colonnes.",
   "Pick a level (Warm-up, Practice or Challenge), then a question from this list. If you get stuck, Show solution under the question opens a worked answer.":
-    "Choisissez un niveau (Échauffement, Entraînement ou Défi), puis une question dans cette liste. Si vous êtes bloqué, Voir la solution, sous la question, ouvre une réponse expliquée.",
+    "Choisissez un niveau (Échauffement, Entraînement ou Défi), puis une question dans cette liste. Si vous êtes bloqué, Voir la solution, sous la question, ouvre une solution commentée.",
   "A result that matches the question's gets a green Solved mark beside QUESTION and a tick in the list.":
-    "Un résultat identique à celui de la question reçoit la mention verte Résolu à côté de QUESTION et une coche dans la liste.",
+    "Un résultat identique à celui qu'attend la question reçoit la mention verte Résolu à côté de QUESTION et une coche dans la liste.",
   "History keeps the queries you ran. Click one to put it back in the box.":
     "L'historique garde les requêtes que vous avez exécutées. Cliquez sur l'une d'elles pour la remettre dans la zone.",
 
@@ -399,7 +399,7 @@ export default {
   "Three's a Crowd": "Ménage à trois",
   "Three tables in one query.": "Trois tables dans une seule requête.",
   "Early HAVING": "HAVING précoce",
-  "HAVING before chapter 4. Somebody has been reading ahead.": "HAVING avant le chapitre 4. Quelqu'un a lu la suite.",
+  "HAVING before chapter IV. Somebody has been reading ahead.": "HAVING avant le chapitre IV. Quelqu'un a lu la suite.",
   "Aliased": "Nom d'emprunt",
   "AS. Ganimard approves of short names.": "AS. Ganimard approuve les noms courts.",
   "Novelist": "Romancier",
@@ -425,7 +425,7 @@ export default {
   "Gentleman": "Gentleman",
   "Answered 'Arsene Lupin'. Yes. Under which name?": "A répondu « Arsène Lupin ». Oui. Sous quel nom ?",
   "Window Shopper": "Lèche-vitrine",
-  "OVER ( before chapter 8.": "OVER ( avant le chapitre 8.",
+  "OVER ( before chapter VIII.": "OVER ( avant le chapitre VIII.",
   "Recursive": "Récursif",
   "WITH RECURSIVE. Ganimard has never seen one and never will.": "WITH RECURSIVE. Ganimard n'en a jamais vu et n'en verra jamais.",
   "Egg Hunter": "Chasseur d'œufs",
@@ -447,13 +447,13 @@ export default {
   "Madeleine": "Madeleine",
   "Found Monsieur Proust's report. Seven volumes to follow.": "A trouvé le rapport de monsieur Proust. Sept volumes suivront.",
   "Rosebud": "Rosebud",
-  "Found the man in the cape. The sledge was never recovered either.": "A trouvé l'homme à la cape. Le traîneau n'a jamais été retrouvé non plus.",
+  "Found the man in the cape. The sledge was never recovered either.": "A trouvé l'homme en cape. La luge n'a jamais été retrouvée non plus.",
   "Film Buff": "Cinéphile",
   "Five films quoted in the archives. Cinema was invented in Paris, after all.": "Cinq films cités dans les archives. Après tout, le cinéma a été inventé à Paris.",
   "Time Traveller": "Voyageur du temps",
   "Searched for a date after 1912. The banknote from 2000 was a hint.": "A cherché une date postérieure à 1912. Le billet de banque de l'an 2000 était un indice.",
   "Paparazzo": "Paparazzo",
-  "Opened the Suspects gallery. Faces, at last.": "A ouvert la galerie des suspects. Des visages, enfin.",
+  "Opened the Suspects file. Faces, at last.": "A ouvert la galerie des suspects. Des visages, enfin.",
   "Speed Reader": "Lecture rapide",
   "A chapter solved within two minutes of opening it.": "Un chapitre résolu moins de deux minutes après son ouverture.",
   "Filed Under the 17th": "Classé au 17",
@@ -472,6 +472,7 @@ export default {
   // --- colour_learn.mjs (the handbook's menu row, pagers, switcher and index blurbs)
   "Index": "Sommaire",
   "Learning chapters": "Leçons",
+  "Learning chapters: {n}. {title}": "Leçons : {n}. {title}",
   "Exercises": "Exercices",
   "Grammar": "Grammaire",
   "Glossary": "Glossaire",

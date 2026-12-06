@@ -3,10 +3,10 @@
 // browser. The Apps Script /exec URL comes from ?board= or localStorage ritz.admin.board, else from BOARD_SEALED (shared.js, sealed under the passphrase), never in plain text in this repo; the
 // passphrase stays in sessionStorage for the tab (shared.js deskPassphrase) and goes to the backend as `key` (apps_script.gs
 // compares it with ADMIN_KEY).
-import { wireFeedback } from "./feedback.js?v=d1c8a1d";
-import { BOARD_KEY, csvText as csv, downloadText, BOARD_SEALED, deskBoard, deskBoardOpened, deskLinks, deskPassphrase, openBoard, sealBoard, askDialog, officialTime, chapterSummary, fmtTime, escapeHtml as esc, resultsLink } from "./shared.js?v=d1c8a1d";
-import { qrSvg } from "./qr.js?v=d1c8a1d";
-import { ICON_ATTRS } from "./ui.js?v=d1c8a1d";
+import { wireFeedback } from "./feedback.js?v=98fc600";
+import { BOARD_KEY, csvText as csv, downloadText, BOARD_SEALED, deskBoard, deskBoardOpened, deskLinks, deskUnlock, openBoard, sealBoard, askDialog, officialTime, chapterSummary, fmtTime, escapeHtml as esc, resultsLink } from "./shared.js?v=98fc600";
+import { qrSvg } from "./qr.js?v=98fc600";
+import { ICON_ATTRS } from "./ui.js?v=98fc600";
 
 export const POLL_MS = 10000;
 export const CSV_COLUMNS = ["timestamp", "event", "team", "season", "chapter", "wrong", "queries", "clientAt", "elapsedMs"];
@@ -111,7 +111,7 @@ export function seasonsTableHtml(seasons, counts, selected) {
 const num = (x, d = 1) => (x === null ? "-" : String(Math.round(x * 10 ** d) / 10 ** d));
 export function detailHtml(meta, rows) {
   const ranking = officialTime(rows, meta);
-  const players = ranking.length ? '<table class="detail"><thead><tr><th>Pseudo</th><th>Chapter</th><th>Solved</th><th>Time</th></tr></thead><tbody>' +
+  const players = ranking.length ? '<table class="detail"><thead><tr><th>Nickname</th><th>Chapter</th><th>Solved</th><th>Time</th></tr></thead><tbody>' +
     ranking.map(p => "<tr><td>" + esc(p.team) + "</td><td>" + (p.finished ? "done" : p.chapter) + "</td><td>" + p.solved + "</td><td>" +
       (p.finished ? fmtTime(p.ms) + (p.flagged ? ' <abbr title="Server and browser clocks differ by more than a minute">?</abbr>' : "") : "-") +
       "</td></tr>").join("") + "</tbody></table>" : '<p class="muted">Nobody has joined yet.</p>';
@@ -227,10 +227,9 @@ async function main() {
   $("board-url").value = board;
   $("c-date").value = new Date().toLocaleDateString("sv");   // YYYY-MM-DD in the teacher's time zone
   $("qr").querySelector("button").onclick = () => $("qr").close();
-  $("btn-unlock").onclick = start;
   async function start() {
-    if (!(key = await deskPassphrase($("passgate")))) { $("locked").hidden = false; return; }
-    $("locked").hidden = true; $("desk").hidden = false;
+    key = await deskUnlock($("passgate"));
+    $("desk").hidden = false;
     if (!board) { setBoard((await deskBoardOpened({ board: "", stored: true }, key, BOARD_SEALED, localStorage, null)).board); $("board-url").value = board; }
     sealOffer();
     $("board-form").onsubmit = e => { e.preventDefault(); setBoard($("board-url").value); if (board) say("Board URL saved."); sealOffer(); selected = ""; $("detail").innerHTML = ""; loadSeasons(); };

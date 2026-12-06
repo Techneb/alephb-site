@@ -4,10 +4,10 @@
 // with its own session token (ritz.account); every later call carries that. What syncs is SYNC_KEYS only, merged by
 // state.js importWrites (the bridge's rule: the save further along wins, lists are a union): never compete, consent or
 // the desk. Side-effect free at import: startSync() and wireAccount() run a page.
-import { importWrites } from "./state.js?v=d1c8a1d";
-import { askDialog } from "./shared.js?v=d1c8a1d";
-import { useFeature } from "./stats.js?v=d1c8a1d";
-import { t, lang } from "./i18n.js?v=d1c8a1d";
+import { importWrites } from "./state.js?v=98fc600";
+import { askDialog } from "./shared.js?v=98fc600";
+import { useFeature } from "./stats.js?v=98fc600";
+import { t, lang } from "./i18n.js?v=98fc600";
 
 // The OAuth client (Web application) and the accounts script's /exec URL: both public by design, empty until the owner
 // creates them. Pasting both is the whole switch-on.
@@ -57,6 +57,15 @@ export function pushBody(token, saves, now, replace) {
   const b = { action: "push", token, saves: s, clientAt: now };
   if (replace) b.replace = replace;
   return { body: JSON.stringify(b) };
+}
+
+// Sign out (owner, 2026-12-06): this browser's saves go to the account first (send(body) throws on failure, and then
+// nothing is removed), then the synced keys leave this browser, so the next person on a shared computer starts clean.
+export async function signOutSaves(token, store, send, now = Date.now()) {
+  const p = pushBody(token, localSaves(k => store.getItem(k)), now);
+  if (p.error) throw new Error(p.error);
+  await send(p.body);
+  for (const k of SYNC_KEYS) store.removeItem(k);
 }
 
 // Email and password (owner, 2026-11-14): the password never leaves the browser. It becomes a verifier, PBKDF2-SHA256
@@ -179,7 +188,7 @@ const signinHtml = () => `<form method="dialog" novalidate>
   <button value="" class="quiet">${t("Cancel")}</button>
 </form>`;
 const ACCOUNT_MSG = "Signed in. Your progress in the game and on the handbook's exercises page is saved and follows you to any device where you sign in.";
-const DELETE_ASK = "Delete the progress saved with your account? This browser keeps its own copy, and you are signed out.";
+const DELETE_ASK = "Delete the progress saved with your account? This browser keeps its own copy, and you will be signed out.";
 const SIGNIN_MSG = "Sign in to keep your progress in the game and on the exercises page on every device you use.";   // English keys, t() where shown
 
 function loadGis() {
@@ -224,7 +233,12 @@ export function wireAccount(onChange) {
       finally { box.disabled = false; }
     };
     const v = await askDialog(d, t(ACCOUNT_MSG), () => confirm(t("Sign out?")) ? "signout" : "");
-    if (v === "signout") { setAccount(null); useFeature("account_signout"); render(); }
+    if (v === "signout") {
+      try { await signOutSaves(account.token, localStorage, body => call(body)); }
+      catch { return render(t("That did not go through. Try again later.")); }   // still signed in: nothing lost
+      setAccount(null); useFeature("account_signout");
+      return onChange();   // the page reloads on an empty browser
+    }
     if (v !== "delete" || await askDialog(dialog("account-delete", confirmHtml()), t(DELETE_ASK), () => confirm(t(DELETE_ASK)) ? "delete" : "") !== "delete") return;
     try {
       await call(JSON.stringify({ action: "delete", token: account.token }));

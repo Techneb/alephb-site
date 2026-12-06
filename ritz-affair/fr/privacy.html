@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=d1c8a1d">
+<link rel="stylesheet" href="../style.css?v=98fc600">
 <style>
   /* Translated from ../privacy.html: change the two together (a parity test compares them). */
   .notice { max-width: 640px; margin: 24px auto 48px; padding: 0 16px; }
@@ -31,6 +31,7 @@
   <div class="mast-sub">PARIS &mdash; L'AFFAIRE DU RITZ &mdash; <a href="./">RETOUR À L'ENQUÊTE</a></div>
   <nav class="landing-nav muted"><a href="./" title="Le jeu">L'Affaire du Ritz</a> &middot; <a href="../../learn/fr/" title="Pour apprendre : leçons et exercices de SQL">Le Manuel du greffier</a></nav>
 </header>
+<nav class="lang-switch" aria-label="Langues"><a href="../privacy.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <span class="current" lang="fr" aria-current="page" title="Fran&ccedil;ais">FR</span> &middot; <a href="../es/privacy.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <main class="notice">
   <h1>Ce que le journal sait de vous</h1>
   <p class="dateline muted">Notice de confidentialité, dernière mise à jour le 4 décembre 2026</p>
@@ -44,8 +45,8 @@
   cookie.</p>
 
   <h2>Enquêter (mode apprentissage)</h2>
-  <p>Votre progression, vos notes, vos requêtes, vos médailles et votre choix d'édition de jour ou de nuit sont enregistrés dans le stockage local de votre navigateur
-  (<code>ritz.learn</code>, <code>ritz.compete</code>, <code>ritz.theme</code>) pour que vous puissiez reprendre là où vous vous êtes
+  <p>Votre progression, vos notes, vos requêtes, vos médailles, votre choix d'édition de jour ou de nuit et la dernière langue choisie sont enregistrés dans le stockage local de votre navigateur
+  (<code>ritz.learn</code>, <code>ritz.compete</code>, <code>ritz.theme</code>, <code>ritz.lang</code>) pour que vous puissiez reprendre là où vous vous êtes
   arrêté ; le manuel, le Greffe et le classement lisent et écrivent le même choix d'édition
   (<code>ritz.theme</code>). Vous seul pouvez les voir ; effacer les données de ce site dans votre navigateur les supprime. Rien de tout cela n'est envoyé
   où que ce soit, sauf si vous vous connectez (voir Progression enregistrée).</p>
@@ -101,7 +102,7 @@
         <li><code>step_solve</code> : numéro du chapitre, mode, étape, durée en secondes, nombre de requêtes et nombre de mauvaises réponses, envoyé quand vous trouvez la date du chapitre I. La date que vous avez saisie n'est jamais envoyée ;</li>
         <li><code>hint_open</code> : numéro du chapitre, mode, envoyé la première fois que vous ouvrez l'Indice d'un chapitre ;</li>
         <li><code>hint_where</code> : numéro du chapitre, mode (et, au chapitre I, l'étape), envoyé la première fois que vous ouvrez Où chercher dans un Indice ;</li>
-        <li><code>landing_begin</code> : mode, quand vous appuyez sur Enquêter ou sur Join sur la première page ;</li>
+        <li><code>landing_begin</code> : mode, quand vous appuyez sur Enquêter ou sur Join (le bouton du mode compétition, qui se joue en anglais) sur la première page ;</li>
         <li><code>feature_use</code> : le nom d'une fonction que vous avez utilisée et le numéro du chapitre (et la partie, pour un film), une fois par visite : agrandir le schéma, ouvrir les suspects, reprendre une requête de l'Historique, suivre le lien Grammaire d'un refus, lancer ou terminer un film, ouvrir À propos du jeu sur la première page, passer du jour à la nuit, terminer ou passer le premier matin du greffier (la page d'entraînement avant le chapitre I), terminer ou passer la courte visite guidée du chapitre I, cliquer sur l'annonce maison pour le manuel ou sur le lien d'échauffement de la première page, rouvrir un chapitre résolu depuis le tableau d'enquête, envoyer un message avec le formulaire Votre avis, et appuyer sur un bouton de partage à la fin du jeu (avec lequel : X, LinkedIn, Copier le lien ou le Partager de votre appareil).</li>
       </ul>
     </li>
@@ -184,11 +185,11 @@
   celle que Google a confirmée pour votre compte. Votre navigateur la conserve dans <code>ritz.account</code>, pour le choix ci-dessous. Lors de la connexion, le script n'en conserve aucune copie.</p>
 
   <h2>E-mails sur les nouveaux jeux et les mises à jour</h2>
-  <p>C'est un choix distinct, désactivé tant que vous ne cochez pas la case <i>M'écrire à propos des nouveaux jeux et des mises à jour</i>, dans le formulaire qui
+  <p>C'est un choix distinct, désactivé tant que vous ne cochez pas la case <i>Recevoir des e-mails sur les nouveaux jeux et les mises à jour</i>, dans le formulaire qui
   crée un compte avec votre adresse e-mail, et dans la boîte de dialogue sous le bouton <i>Enregistré</i> pour tout compte connecté. C'est seulement si vous la cochez que le script écrit votre adresse e-mail, en clair, dans un onglet distinct de la feuille Google Sheets du responsable,
   avec le code du compte, l'heure de votre accord, l'endroit où vous avez coché la case, et un code pour le lien de désinscription. Rien
   d'autre vous concernant n'y est conservé, et votre progression enregistrée ne contient jamais l'adresse. Le responsable ne s'en sert que pour écrire
-  au sujet des nouveaux jeux et des mises à jour de L'Affaire du Ritz, une fois par mois environ, au plus. Aucun e-mail de ce genre n'a encore été envoyé, et
+  au sujet des nouveaux jeux et des mises à jour de L'Affaire du Ritz, une fois par mois tout au plus. Aucun e-mail de ce genre n'a encore été envoyé, et
   l'adresse n'est jamais vendue ni transmise à qui que ce soit. Si un service d'envoi est utilisé plus tard pour ces e-mails, cette
   notice le nommera d'abord.</p>
   <p>Pour arrêter, décochez la case, utilisez le lien de désinscription en bas de n'importe lequel de ces e-mails (sans connexion), choisissez
@@ -200,9 +201,10 @@
   quitté la page, et la relit à l'ouverture d'une page. La progression en compétition, votre choix sur les statistiques et tout le reste ne sont jamais envoyés.
   Le script garde une ligne par compte dans la feuille Google Sheets du responsable : le code ci-dessus, la date de création de la ligne et celle de sa
   dernière mise à jour, l'heure de l'horloge de votre navigateur à la dernière mise à jour, et les sauvegardes. Quand deux appareils diffèrent, la sauvegarde la plus
-  avancée est conservée, de sorte qu'un appareil en retard n'efface jamais votre progression ; <i>Nouvelle enquête</i> repart aussi de zéro pour la copie enregistrée.</p>
+  avancée est conservée, de sorte qu'un appareil en retard n'efface jamais votre progression ; <i>Nouvelle enquête</i> repart aussi de zéro pour la copie enregistrée, et un appareil qui garde l'ancienne partie ne la ramène pas.</p>
   <p><i>Se déconnecter</i> (sous le bouton <i>Enregistré</i>, en haut à droite du jeu et des pages du manuel)
-  oublie la connexion sur cet appareil. <i>Supprimer ma progression enregistrée</i>, au même endroit, retire immédiatement votre ligne de la
+  envoie d'abord les dernières sauvegardes de ce navigateur à votre compte, puis oublie la connexion et retire la progression
+  enregistrée de ce navigateur : sur un ordinateur partagé, la personne suivante repart de zéro. <i>Supprimer ma progression enregistrée</i>, au même endroit, retire immédiatement votre ligne de la
   feuille et vous déconnecte ; la copie dans votre navigateur reste jusqu'à ce que vous l'effaciez.</p>
 
   <h2>Ce que la page charge depuis d'autres sites</h2>

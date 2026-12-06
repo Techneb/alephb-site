@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -67,13 +67,13 @@
   <a href="glossary.html">Glosario</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Idiomas"><a href="../grammar.html" hreflang="en" lang="en">English</a> &middot; <a href="../fr/grammar.html" hreflang="fr" lang="fr">Fran&ccedil;ais</a> &middot; <span class="current" lang="es" aria-current="page">Espa&ntilde;ol</span></nav>
+<nav class="lang-switch" aria-label="Idiomas"><a href="../grammar.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <a href="../fr/grammar.html" hreflang="fr" lang="fr" data-lang="fr" title="Fran&ccedil;ais">FR</a> &middot; <span class="current" lang="es" aria-current="page" title="Espa&ntilde;ol">ES</span></nav>
 <!-- /languages -->
 <main class="learn">
 <h1>La gramática de SQL</h1>
 <p class="game-label">Juego: el terminal de todos los <a href="../../ritz-affair/">capítulos</a></p>
 <p class="lede">Un puñado de reglas que cumple toda consulta correcta: qué puede mostrar una consulta agrupada, cómo se ponen las comillas al texto y a los nombres, cómo se comparan valores de tipos distintos, qué es una condición.</p>
-<p>El terminal del juego sigue las reglas de PostgreSQL, más una propia sobre los tipos (consulta <a href="select-where.html#types">Tipos</a>). Una consulta que incumple una regla <b>no se ejecuta</b>, y el terminal responde con una línea de error en las palabras de PostgreSQL y una frase sobre cómo corregirla. La consulta cuenta igualmente, pero no se guarda en el Historial. Esta página da el orden en que se calcula una consulta, del que se deducen casi todas las reglas, y después enumera cada regla con un enlace a la página que la explica, con ejemplos sobre la <a href="database.html">base de la panadería</a>. Por qué el terminal sigue a PostgreSQL mientras ejecuta SQLite, y en qué se diferencian las dos bases de datos, está en <a href="postgresql-vs-sqlite.html">PostgreSQL frente a SQLite</a>.</p>
+<p>El terminal del juego sigue las reglas de PostgreSQL, más una propia sobre los tipos (consulta <a href="select-where.html#types">Tipos</a>). Una consulta que incumple una regla <b>no se ejecuta</b>, y el terminal responde con una línea de error con las palabras de PostgreSQL y una frase sobre cómo corregirla. La consulta cuenta igualmente, pero no se guarda en el Historial. Esta página da el orden en que se calcula una consulta, del que se deducen casi todas las reglas, y después enumera cada regla con un enlace a la página que la explica, con ejemplos sobre la <a href="database.html">base de la panadería</a>. La página <a href="postgresql-vs-sqlite.html">PostgreSQL frente a SQLite</a> explica por qué el terminal sigue a PostgreSQL mientras ejecuta SQLite, y en qué se diferencian las dos bases de datos.</p>
 
 <h2 id="order-of-execution">Orden de ejecución</h2>
 <p>Una consulta se escribe empezando por <code>SELECT</code>, pero no se calcula en ese orden. Conceptualmente, la base de datos toma las cláusulas en el orden siguiente, y cada paso solo ve lo que produjo el anterior:</p>
@@ -153,6 +153,6 @@
   <span>Ayuda a mejorar el curso: ¿permites estadísticas de uso anónimas?</span>
   <span><button id="consent-yes">Sí</button> <button id="consent-no" class="quiet">No</button> <a href="../../ritz-affair/es/privacy.html">Privacidad</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

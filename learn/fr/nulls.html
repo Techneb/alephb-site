@@ -30,9 +30,9 @@
 <link rel="icon" href="../../ritz-affair/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ritz-affair/style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn.css?v=d1c8a1d">
-<script src="../theme.js?v=d1c8a1d"></script>
+<link rel="stylesheet" href="../../ritz-affair/style.css?v=98fc600">
+<link rel="stylesheet" href="../learn.css?v=98fc600">
+<script src="../theme.js?v=98fc600"></script>
 </head>
 <body>
 <div class="corners">
@@ -46,7 +46,7 @@
 </header>
 <!-- menu: colour_learn.mjs -->
 <nav class="learn-menu"><a href="./">Sommaire</a> &middot;
-  <details class="learn-chapters"><summary class="current">Leçons: 9. NULL</summary><ol>
+  <details class="learn-chapters"><summary class="current">Leçons : 9. NULL</summary><ol>
     <li><a href="database.html">1. Base de données</a></li>
     <li><a href="schema.html">2. Schéma</a></li>
     <li><a href="select-where.html">3. SELECT</a></li>
@@ -67,7 +67,7 @@
   <a href="glossary.html">Glossaire</a></nav>
 <!-- /menu -->
 <!-- languages: colour_learn.mjs -->
-<nav class="languages" aria-label="Langues"><a href="../nulls.html" hreflang="en" lang="en">English</a> &middot; <span class="current" lang="fr" aria-current="page">Fran&ccedil;ais</span> &middot; <a href="../es/nulls.html" hreflang="es" lang="es">Espa&ntilde;ol</a></nav>
+<nav class="lang-switch" aria-label="Langues"><a href="../nulls.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> &middot; <span class="current" lang="fr" aria-current="page" title="Fran&ccedil;ais">FR</span> &middot; <a href="../es/nulls.html" hreflang="es" lang="es" data-lang="es" title="Espa&ntilde;ol">ES</a></nav>
 <!-- /languages -->
 <main class="learn with-side">
 <!-- side menu: colour_learn.mjs -->
@@ -185,7 +185,7 @@
 </div>
 
 <h2 id="aggregates-skip-null">Les fonctions d'agrégation sautent les NULL</h2>
-<p>Une <b>fonction d'agrégation</b> ramène plusieurs lignes à un seul chiffre (voir <a href="group-by-having.html">GROUP BY</a>). <code>COUNT(*)</code> compte les lignes. <code>COUNT(colonne)</code> compte les lignes où cette colonne n'est pas NULL. <code>SUM</code>, <code>AVG</code>, <code>MIN</code> et <code>MAX</code> ignorent aussi les NULL : une moyenne se calcule sur les seules valeurs connues, pas sur toutes les lignes en comptant les inconnues pour zéro. Une requête montre la différence.</p>
+<p>Une <b>fonction d'agrégation</b> ramène plusieurs lignes à un seul nombre (voir <a href="group-by-having.html">GROUP BY</a>). <code>COUNT(*)</code> compte les lignes. <code>COUNT(colonne)</code> compte les lignes où cette colonne n'est pas NULL. <code>SUM</code>, <code>AVG</code>, <code>MIN</code> et <code>MAX</code> ignorent aussi les NULL : une moyenne se calcule sur les seules valeurs connues, pas sur toutes les lignes en comptant les inconnues pour zéro. Une requête montre la différence.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-fn">COUNT</span>(*) <span class="sql-kw">AS</span> <span class="sql-id">customers</span>,
        <span class="sql-fn">COUNT</span>(<span class="sql-id">referred_by</span>) <span class="sql-kw">AS</span> <span class="sql-id">referred</span>,
        <span class="sql-fn">COUNT</span>(<span class="sql-kw">DISTINCT</span> <span class="sql-id">referred_by</span>) <span class="sql-kw">AS</span> <span class="sql-id">referrers</span>
@@ -291,7 +291,7 @@
 <table class="result">
 <tr><th>name</th></tr>
 </table>
-<p>La liste produite par la sous-requête contient NULL (le <code>manager_id</code> vide de la patronne). <code>x NOT IN (1, 2, NULL)</code> veut dire <code>x &lt;&gt; 1 AND x &lt;&gt; 2 AND x &lt;&gt; NULL</code>, et la dernière partie est inconnue pour chaque ligne : aucune ligne n'est donc jamais vraie. <code>IN</code> n'est pas touché de la même façon (une correspondance reste une correspondance), ce qui rend le défaut difficile à voir : la requête est juste jusqu'au jour où un NULL apparaît dans les données. Deux corrections, toutes deux bonnes à connaître : retirer les NULL de la liste, ou employer <code>NOT EXISTS</code> (voir <a href="subqueries.html">Sous-requêtes</a>), qui demande seulement si une ligne correspondante existe et que NULL ne trompe jamais.</p>
+<p>La liste produite par la sous-requête contient NULL (le <code>manager_id</code> vide de la patronne). <code>x NOT IN (1, 2, NULL)</code> veut dire <code>x &lt;&gt; 1 AND x &lt;&gt; 2 AND x &lt;&gt; NULL</code>, et la dernière partie est inconnue pour chaque ligne : la condition n'est donc vraie pour aucune ligne. <code>IN</code> n'est pas touché de la même façon (une correspondance reste une correspondance), ce qui rend le défaut difficile à voir : la requête est juste jusqu'au jour où un NULL apparaît dans les données. Deux corrections, toutes deux bonnes à connaître : retirer les NULL de la liste, ou employer <code>NOT EXISTS</code> (voir <a href="subqueries.html">Sous-requêtes</a>), qui demande seulement si une ligne correspondante existe et que NULL ne trompe jamais.</p>
 <pre><code><span class="sql-kw">SELECT</span> <span class="sql-id">name</span>
 <span class="sql-kw">FROM</span> <span class="sql-id">staff</span>
 <span class="sql-kw">WHERE</span> <span class="sql-id">id</span> <span class="sql-kw">NOT</span> <span class="sql-kw">IN</span> (<span class="sql-kw">SELECT</span> <span class="sql-id">manager_id</span> <span class="sql-kw">FROM</span> <span class="sql-id">staff</span> <span class="sql-kw">WHERE</span> <span class="sql-id">manager_id</span> <span class="sql-kw">IS</span> <span class="sql-kw">NOT</span> <span class="sql-kw">NULL</span>)
@@ -335,6 +335,6 @@
   <span>Aidez à améliorer le cours : acceptez-vous des statistiques d'utilisation anonymes ?</span>
   <span><button id="consent-yes">Oui</button> <button id="consent-no" class="quiet">Non</button> <a href="../../ritz-affair/fr/privacy.html">Confidentialité</a></span>
 </div>
-<script type="module" src="../handbook.js?v=d1c8a1d"></script>
+<script type="module" src="../handbook.js?v=98fc600"></script>
 </body>
 </html>

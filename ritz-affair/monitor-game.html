@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex">
 <title>Game -- The Clerk's Desk</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=d1c8a1d">
-<link rel="stylesheet" href="../learn/learn.css?v=d1c8a1d">
-<script src="../learn/theme.js?v=d1c8a1d"></script>
-<link rel="stylesheet" href="admin.css?v=d1c8a1d">
+<link rel="stylesheet" href="style.css?v=98fc600">
+<link rel="stylesheet" href="../learn/learn.css?v=98fc600">
+<script src="../learn/theme.js?v=98fc600"></script>
+<link rel="stylesheet" href="admin.css?v=98fc600">
 </head>
 <body data-view="game">
 <div class="corners">
@@ -30,6 +30,7 @@
   <a id="inbox-link" href="inbox.html">Feedback</a></nav>
 <main class="desk">
   <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div id="locked" hidden><p>The desk is locked.</p><button id="btn-unlock">Unlock</button></div>
   <p id="nob" hidden>No board URL. Save one on the desk's <a href="admin.html">Setup</a> page, or add <code>?board=</code> and the Apps Script /exec URL to this page's address.</p>
   <div id="monitor" hidden>
     <div class="label-row"><span class="label">GAME</span>
@@ -47,6 +48,6 @@
   <button value="ok">Unlock</button> <button value="" class="quiet" formnovalidate>Cancel</button>
 </form></dialog>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.5.1/plotly.min.js" integrity="sha512-8nI/xmiM/DZPj7IbqWOlDPfBpO2mU3A4cp92QLebnPxQ3rZ3wOvWi2BoMHft59bVL1eMTv3mafOriBk65NzWIQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script type="module" src="monitor.js?v=d1c8a1d"></script>
+<script type="module" src="monitor.js?v=98fc600"></script>
 </body>
 </html>
