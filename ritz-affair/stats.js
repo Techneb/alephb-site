@@ -1,7 +1,7 @@
 // site/stats.js -- usage statistics (GA4) and advertising (AdSense) under Consent Mode v2, shared by the game
 // (app.js), the exercises page (learn/exercises.js) and every handbook page (learn/handbook.js): one consent answer
 // site-wide. Kept apart from the game so a handbook page loads this (about 6 KB gzipped) and nothing else of it.
-import { t } from "./i18n.js?v=369b28e";
+import { t } from "./i18n.js?v=168c6c0";
 const $ = id => document.getElementById(id);
 let quiet = false;   // the game's ?chapter=N and admin jumps: no statistics
 export function quietStats() { quiet = true; }
