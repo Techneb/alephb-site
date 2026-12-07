@@ -1,6 +1,6 @@
 // site/ui.js -- small page widgets shared by the game and the handbook's exercises page: escaping, button-like
 // elements, the icon buttons, the callout tour, the stories' markup. Side-effect free at import.
-import { t, lang } from "./i18n.js?v=168c6c0";
+import { t, lang } from "./i18n.js?v=746fb5f";
 
 // A shared asset (portraits/, icons/, blue-star.jpg, schema.svg, the house ad...) from the game root: a French or
 // Spanish page sits one folder down (site/fr/, site/es/).

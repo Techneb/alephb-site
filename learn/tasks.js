@@ -3,10 +3,10 @@
 // practises on never loads sql.js. Each task gets the game's terminal under its question (terminal.js runSql and
 // wireEditor), on the bakery database (bakery.js, shared with the exercises page), and a run whose result matches
 // the solution's (sameResult) shows the exercises page's green Solved. Nothing is stored.
-import { wireEditor, runSql, runHtml, runInfo, emptyRun } from "../ritz-affair/terminal.js?v=168c6c0";
-import { toSqlite } from "../ritz-affair/strict.js?v=168c6c0";
-import { openBakery, sameResult, checkOptions } from "./bakery.js?v=168c6c0";
-import { t } from "../ritz-affair/i18n.js?v=168c6c0";
+import { wireEditor, runSql, runHtml, runInfo, emptyRun } from "../ritz-affair/terminal.js?v=746fb5f";
+import { toSqlite } from "../ritz-affair/strict.js?v=746fb5f";
+import { openBakery, sameResult, checkOptions } from "./bakery.js?v=746fb5f";
+import { t } from "../ritz-affair/i18n.js?v=746fb5f";
 
 const PLAY = '<svg class="icon play" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L13 8L4.5 13.5Z"/></svg>';
 
