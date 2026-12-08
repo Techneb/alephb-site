@@ -1,8 +1,8 @@
 // "How it's done" (learn only): a solved chapter's walkthrough, shipped in chapters.json encrypted under its answer
 // (generate_db.howto_box, which documents the construction). Side-effect free: imported by app.js and the node tests.
-import { esc } from "./ui.js?v=746fb5f";
-import { highlightSql } from "./terminal.js?v=746fb5f";
-import { t } from "./i18n.js?v=746fb5f";
+import { esc } from "./ui.js?v=b5ff4f8";
+import { highlightSql } from "./terminal.js?v=b5ff4f8";
+import { t } from "./i18n.js?v=b5ff4f8";
 
 const enc = new TextEncoder();
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
