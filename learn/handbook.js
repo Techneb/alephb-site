@@ -1,11 +1,11 @@
 // Usage statistics on every handbook page: the game's consent banner and GA4 (../stats.js, the same ritz.consent
 // answer site-wide) and the reading events, each once per page load. The exercises page adds its own (exercises.js).
 // The ad path (Google's message) applies only where the ad box is, exercises.html; elsewhere the banner asks.
-import { initConsent, useFeature } from "../ritz-affair/stats.js?v=b5ff4f8";
-import { wireFeedback } from "../ritz-affair/feedback.js?v=b5ff4f8";
-import { startSync, wireAccount } from "../ritz-affair/account.js?v=b5ff4f8";
-import { t, useLang, typeset } from "../ritz-affair/i18n.js?v=b5ff4f8";
-import { wireLangSwitch } from "../ritz-affair/ui.js?v=b5ff4f8";
+import { initConsent, useFeature } from "../ritz-affair/stats.js?v=61e5524";
+import { wireFeedback } from "../ritz-affair/feedback.js?v=61e5524";
+import { startSync, wireAccount } from "../ritz-affair/account.js?v=61e5524";
+import { t, useLang, typeset } from "../ritz-affair/i18n.js?v=61e5524";
+import { wireLangSwitch } from "../ritz-affair/ui.js?v=61e5524";
 
 if (typeof document !== "undefined") { await useLang(document.documentElement.lang); typeset(document.body); }   // English needs no table; French spaces (R7-24)
 
@@ -43,7 +43,7 @@ if (typeof document !== "undefined") {
     b.onclick = () => {
       useFeature("try_here");
       b.disabled = true;
-      import("./tasks.js?v=b5ff4f8").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
+      import("./tasks.js?v=61e5524").then(m => m.openTask(task, n), () => { b.disabled = false; b.textContent = t("Could not load: try again"); });
     };
   });
 }
