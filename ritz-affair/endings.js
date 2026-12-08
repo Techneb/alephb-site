@@ -1,13 +1,13 @@
 // site/endings.js -- the ends of the two parts (learn mode): the extra editions with their films, the Part II ending,
 // the certificate, the share line. Each takes the state and data it shows plus hooks into the game
 // ({ save, chapter, reset }) instead of reading the game's globals. Side-effect free at import.
-import { BADGES, rank } from "./badges.js?v=61e5524";
-import { part1Done, partStats } from "./state.js?v=61e5524";
-import { portraitSrc } from "./suspects.js?v=61e5524";
-import { esc, richText, ICON_ATTRS, asset } from "./ui.js?v=61e5524";
-import { t, lang } from "./i18n.js?v=61e5524";
-import { useFeature } from "./stats.js?v=61e5524";
-import { GAME_URL } from "./shared.js?v=61e5524";
+import { BADGES, rank } from "./badges.js?v=38e285b";
+import { part1Done, partStats } from "./state.js?v=38e285b";
+import { portraitSrc } from "./suspects.js?v=38e285b";
+import { esc, richText, ICON_ATTRS, asset } from "./ui.js?v=38e285b";
+import { t, lang } from "./i18n.js?v=38e285b";
+import { useFeature } from "./stats.js?v=38e285b";
+import { GAME_URL } from "./shared.js?v=38e285b";
 
 const $ = id => document.getElementById(id);
 

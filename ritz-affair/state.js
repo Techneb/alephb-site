@@ -1,6 +1,6 @@
 // site/state.js -- the game's saved state and what is read from it (pure: app.js keeps the storage and the page).
 // Split out so badges.js, suspects.js and endings.js read the state without importing the game module.
-import { OLD_ORIGIN, BOARD_KEY, HISTORY_MAX } from "./shared.js?v=61e5524";
+import { OLD_ORIGIN, BOARD_KEY, HISTORY_MAX } from "./shared.js?v=38e285b";
 
 export function freshState() {
   return { mode: "learn", season: "", team: "", startedAt: 0, finishedAt: 0, outbox: [], db: 0, seasonName: "", penalty: 10, over: false, board: "",
@@ -65,6 +65,21 @@ export function answerVerdict(hash, ch, state) {
   if (step && step.answer_sha256.includes(hash)) return "step";
   if (ch.answer_sha256.includes(hash)) return step ? "early" : "solve";
   return step && step.eve_sha256.includes(hash) ? "eve" : "wrong";
+}
+
+// A wrong answer the plot foresaw (plot.MISSES, shipped as hashes: `misses` {replies, ids, sha256: {hash: index}} on
+// the chapter, and on chapter I's step 1 for the date): {id, reply} or null. Learn only: a season file has none.
+export function missOf(hash, ch, state) {
+  const m = (stepOn(state, ch) || ch).misses, i = m && Object.hasOwn(m.sha256, hash) ? m.sha256[hash] : -1;
+  return i < 0 ? null : { id: m.ids[i], reply: m.replies[i] };
+}
+// A number typed where a name is asked ("number"), or words without a digit where a number is asked ("name"), else
+// null. Chapter I's date step and the chapters wanting a plate, a trunk or an address (`shape` "other") have none.
+// The reply is the same for every number or every name, so it confirms nothing.
+export function shapeMiss(norm, ch, state) {
+  if (stepOn(state, ch)) return null;
+  if (ch.shape === "name" && /^[\d ]+$/.test(norm)) return "number";
+  return ch.shape === "number" && !/\d/.test(norm) ? "name" : null;
 }
 
 export function currentChapter(state, chapters) {

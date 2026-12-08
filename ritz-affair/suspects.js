@@ -1,10 +1,10 @@
 // site/suspects.js -- the suspects (learn only): who is met when, their cards and portraits, the case board's
 // pictures. Pure, side-effect free; app.js draws the gallery, the pop-up and the board's strip with these.
-import { normalise } from "./shared.js?v=61e5524";
-import { t } from "./i18n.js?v=61e5524";
-import { currentChapter } from "./state.js?v=61e5524";
-import { ROW_CAP } from "./terminal.js?v=61e5524";
-import { esc, asset } from "./ui.js?v=61e5524";
+import { normalise } from "./shared.js?v=38e285b";
+import { t } from "./i18n.js?v=38e285b";
+import { currentChapter } from "./state.js?v=38e285b";
+import { ROW_CAP } from "./terminal.js?v=38e285b";
+import { esc, asset } from "./ui.js?v=38e285b";
 
 // Portrait file per face (site/portraits/*.jpg -- Style A/Lavery colour, generated; see docs/superpowers/specs
 // section 8's visual-identity entry): the six suspects of data.cast, the same every mode (Lupin himself never gets
