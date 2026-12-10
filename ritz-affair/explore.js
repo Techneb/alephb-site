@@ -2,8 +2,8 @@
 // and filters, read from the Apps Script's ?report=<json>&key=<passphrase> (apps_script.gs report_, the same whitelist).
 // Pure parts are exported for test_site.mjs; the page wiring runs only in a browser. Board URL and passphrase as on
 // monitor.html.
-import { wireFeedback } from "./feedback.js?v=8092395";
-import { DIMENSIONS, csvText, deskBoard, deskBoardOpened, deskLinks, deskUnlock, downloadText, escapeHtml as esc, gaText, reportUrl } from "./shared.js?v=8092395";
+import { wireFeedback } from "./feedback.js?v=519e59c";
+import { DIMENSIONS, csvText, deskBoard, deskBoardOpened, deskLinks, deskUnlock, downloadText, escapeHtml as esc, gaText, reportUrl } from "./shared.js?v=519e59c";
 
 // The dimensions whitelist (DIMENSIONS) lives in shared.js, shared with monitor.js's breakdown.
 export { DIMENSIONS, reportUrl };

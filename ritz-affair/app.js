@@ -2,20 +2,20 @@
 // client, boot). Its parts live in their own modules: state.js (the saved state), terminal.js and strict.js (the SQL
 // terminal), badges.js, suspects.js, endings.js, onboarding.js, ui.js, stats.js and shared.js. boot() only runs on
 // the game page.
-import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=8092395";
-import { wireFeedback } from "./feedback.js?v=8092395";
-import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=8092395";
-import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=8092395";
-import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict, missOf, shapeMiss, seasonRedirect, howtoIn, LANG_KEY, langRedirect } from "./state.js?v=8092395";
-import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, emptyRun } from "./terminal.js?v=8092395";
-import { BADGES, eggText, seenFilms, detectBadges, rank, replayPart } from "./badges.js?v=8092395";
-import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=8092395";
-import { showExtra, showExtra2, part2Ending, certificateHtml, replayFilm } from "./endings.js?v=8092395";
-import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=8092395";
-import { openHowto, howtoHtml } from "./howto.js?v=8092395";
-import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=8092395";
-import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone, asset, wireOverlays, wireLangSwitch } from "./ui.js?v=8092395";
-import { t, lang, useLang, typeset } from "./i18n.js?v=8092395";
+import { normalise, sha256, ADMIN_PASS_SHA256, fmtTime, resultsLink, askDialog } from "./shared.js?v=519e59c";
+import { wireFeedback } from "./feedback.js?v=519e59c";
+import { startSync, wireAccount, schedulePush, pushSaves } from "./account.js?v=519e59c";
+import { track, trackOnce, useFeature, queryFail, initConsent, initAds, showAd, quietStats } from "./stats.js?v=519e59c";
+import { freshState, migrateSave, bridgeImport, importWrites, currentChapter, part1Done, awaitingCode, competeDone, storageKey, partStats, visibleTables, unseenBadges, answerVerdict, missOf, shapeMiss, seasonRedirect, howtoIn, LANG_KEY, langRedirect } from "./state.js?v=519e59c";
+import { wireEditor, runSql, runHtml, runInfo, columns, openSqlJs, terminalDb, readSchema, pushHistory, ROW_CAP, emptyRun } from "./terminal.js?v=519e59c";
+import { BADGES, eggText, seenFilms, detectBadges, rank, replayPart } from "./badges.js?v=519e59c";
+import { suspectsOn, metSuspects, foundSuspects, suspectCard, cardPicture, portraitSrc, iconSrc, boardSuspects } from "./suspects.js?v=519e59c";
+import { showExtra, showExtra2, part2Ending, certificateHtml, replayFilm } from "./endings.js?v=519e59c";
+import { prologueOn, tourOn, showPrologue, tourSteps } from "./onboarding.js?v=519e59c";
+import { openHowto, howtoHtml } from "./howto.js?v=519e59c";
+import { ROMAN, mastheadChapterHtml, crackedHtml, objectiveHtml, stepDoneHtml, currentObjectiveHtml, whereOpened, boardCardsHtml } from "./board.js?v=519e59c";
+import { esc, btnLike, erdButtonHtml, themeButtonHtml, setIconButton, showCallouts, richText, NARROW, PHONE, revealOnPhone, asset, wireOverlays, wireLangSwitch } from "./ui.js?v=519e59c";
+import { t, lang, useLang, typeset } from "./i18n.js?v=519e59c";
 
 // Interface text goes through t() (i18n.js), except what only compete shows: compete is English only, and a French or
 // Spanish page sends a season link to the English game (seasonRedirect).
@@ -319,8 +319,9 @@ function toast(text, title) {
 function award(list) {
   list.forEach((b, i) => {
     state.badges.push(b.name); track("badge", { name: b.name });
-    const el = document.createElement("div"); el.className = "toast"; el.innerHTML = "<b>" + t("Badge: {name}", { name: esc(t(b.name)) }) + "</b><br>" + esc(t(b.text));
-    $("toasts").appendChild(el); setTimeout(() => el.remove(), 5000 + i * 400);   // stagger so a badge burst doesn't vanish as one block
+    const el = document.createElement("div"); el.className = "toast badge-toast"; el.innerHTML = "<b>" + t("Badge: {name}", { name: esc(t(b.name)) }) + "</b><br>" + esc(t(b.text)) + '<span class="toast-more">' + t("Click to see all your badges.") + "</span>";
+    btnLike(el, () => { el.remove(); $("btn-badges").click(); });   // the Badges panel is the toasts' history (owner, 2026-12-10)
+    $("toasts").appendChild(el); setTimeout(() => el.remove(), 8000 + i * 400);   // stagger so a badge burst doesn't vanish as one block
   });
   if (list.length) { save(state); markBadges(); schedulePush(); }
 }
