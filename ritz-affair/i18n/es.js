@@ -59,6 +59,8 @@ export default {
   "Progress is not being saved in this browser.": "El progreso no se está guardando en este navegador.",
   "Not saved": "Sin guardar",
   "Next chapter: {n}": "Capítulo siguiente: {n}",
+  "Back to chapter {n}": "Volver al capítulo {n}",
+  "Back to the investigation": "Volver a la investigación",
   "Your answer:": "Tu respuesta:",
   "Part I is closed. Lupin mentioned a Chapter IX. Somewhere in the archives a telegram is addressed to a curious clerk; its code, typed in the answer box...": "La primera parte está cerrada. Lupin mencionó un capítulo IX. En algún lugar de los archivos hay un telegrama dirigido a un escribano curioso; su clave, escrita en el recuadro de respuesta...",
   "Case closed. Twice.": "Caso cerrado. Dos veces.",

@@ -4,8 +4,8 @@
 // names in saves, GA events, useFeature names) stay English: t() runs only at display.
 const LOADERS = {
   // Literal imports so version_site.mjs and publish.mjs reach them; add a line when a table exists.
-  fr: () => import("./i18n/fr.js?v=09712d3"),
-  es: () => import("./i18n/es.js?v=09712d3"),
+  fr: () => import("./i18n/fr.js?v=44f5116"),
+  es: () => import("./i18n/es.js?v=44f5116"),
 };
 let code = "en", T = {};
 

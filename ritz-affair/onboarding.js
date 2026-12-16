@@ -1,10 +1,10 @@
 // site/onboarding.js -- a new player's first minutes in learn mode (owner, 2026-10-25): the clerk's first morning (a
 // prologue on a tiny book built in the browser) and chapter I's callouts. state.onboarding walks "prologue" -> "tour"
 // -> "done"; only New investigation (freshState) offers them again. Side-effect free at import.
-import { normalise } from "./shared.js?v=09712d3";
-import { runSql, runHtml, runInfo, wireEditor, terminalDb, columns, emptyRun } from "./terminal.js?v=09712d3";
-import { esc, PHONE } from "./ui.js?v=09712d3";
-import { t, lang } from "./i18n.js?v=09712d3";
+import { normalise } from "./shared.js?v=44f5116";
+import { runSql, runHtml, runInfo, wireEditor, terminalDb, columns, emptyRun } from "./terminal.js?v=44f5116";
+import { esc, PHONE } from "./ui.js?v=44f5116";
+import { t, lang } from "./i18n.js?v=44f5116";
 
 const $ = id => document.getElementById(id);
 
