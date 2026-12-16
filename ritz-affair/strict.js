@@ -1,6 +1,6 @@
 // site/strict.js -- the strict terminal's checker (strictCheck) and the rewrites SQLite needs (toSqlite). No DOM and
 // one import (i18n.js, for the why lines), side-effect free: terminal.js runs it on every query; generate_db.sqlite_sql mirrors toSqlite.
-import { t as tr } from "./i18n.js?v=519e59c";   // tr: the checker's own locals are often called t
+import { t as tr } from "./i18n.js?v=09712d3";   // tr: the checker's own locals are often called t
 // --- Strict terminal: PostgreSQL is the yardstick (learn/grammar.html, the hub of the rules) --------------------------------------
 // strictCheck parses a query with the schema in hand and refuses what PostgreSQL would reject but SQLite runs
 // anyway: ungrouped columns, aliases in WHERE, "text" in double quotes, ==, mixed types, a WHERE that is not a
@@ -680,6 +680,13 @@ function rewriteOne(sql, toks) {
       if (!type) continue;
       return sql.slice(0, toks[s].pos) + "CAST(" + sql.slice(toks[s].pos, prev.end) + " AS " + (SQLITE_TYPE[type] || type.toUpperCase()) + ")" + sql.slice(toks[end - 1].end);
     }
+    // CAST(x AS DATE / TIME / TIMESTAMP): SQLite would give them NUMERIC affinity ('1912-05-18' -> 1912), so they stay text.
+    if (x.t === "word" && x.lv === "as" && ["date", "time", "timestamp"].includes((toks[i + 1] || {}).lv)) {
+      let end = -1;
+      castType(toks, i + 1, t => { end = t; });
+      const o = (toks[end] || {}).v === ")" ? matchParen(toks, end, -1) : -1;
+      if (o > 0 && toks[o - 1].lv === "cast") return sql.slice(0, toks[i + 1].pos) + "TEXT" + sql.slice(toks[end - 1].end);
+    }
     if (x.t === "word" && (x.lv === "left" || x.lv === "right") && (toks[i + 1] || {}).v === "(" && prev.v !== ".") {
       const c = matchParen(toks, i + 1, 1), commas = [];
       for (let k = i + 2, d = 0; k < c; k++) { const v = toks[k].v; if (v === "(") d++; else if (v === ")") d--; else if (v === "," && d === 0) commas.push(k); }
@@ -692,7 +699,7 @@ function rewriteOne(sql, toks) {
   return null;
 }
 // What the terminal hands sql.js: LEFT(x, n) -> substr(x, 1, n), RIGHT(x, n) -> substr(x, -(n), n) (n = 0 gives ''),
-// x::type -> CAST(x AS type) (date and time stay text), and ILIKE -> REGEXP, which loadDb binds to ilike() (LIKE itself
+// x::type -> CAST(x AS type) and CAST(x AS DATE/TIME/TIMESTAMP) -> CAST(x AS TEXT) (date and time stay text), and ILIKE -> REGEXP, which loadDb binds to ilike() (LIKE itself
 // is case-sensitive there, as in PostgreSQL). generate_db.sqlite_sql does the same.
 export function toSqlite(sql) {
   for (let r; (r = rewriteOne(sql, sqlTokens(sql))) !== null;) sql = r;
